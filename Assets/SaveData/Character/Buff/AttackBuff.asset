@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7744081b1e490e9e1124b3ac23b5dd, type: 3}
+  m_Name: AttackBuff
+  m_EditorClassIdentifier: 
+  id_: 1
+  BuffName: "\u5E94\u7528\u51FB\u9000"
+  Description: 
+  Icon: {fileID: 0}
+  Priority: 0
+  MaxStack: 1
+  Tags: []
+  IsForever: 0
+  Duration: 0.1
+  TickTime: 0
+  BuffUpdateTime: 0
+  BuffRemoveStackUpdate: 0
+  OnCreate: {fileID: 11400000, guid: dcc8dbfec0cb3fe4e8897bf9aa752d93, type: 2}
+  OnRemove: {fileID: 0}
+  OnTick: {fileID: 0}
+  OnHit: {fileID: 0}
+  OnBeHurt: {fileID: 0}
+  OnKill: {fileID: 0}
+  OnBeKill: {fileID: 0}

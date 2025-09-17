@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36319fdd2f9e982489cc148f544ff5cc, type: 3}
+  m_Name: PlayerData
+  m_EditorClassIdentifier: 
+  MovementVelocity: 10
+  JumpForces:
+  - 20
+  - 25
+  JumpVelocity: 15
+  AmountOfJumps: 2
+  JumpBodySound:
+    id_: 893a4584-4571-44ae-8bb7-3a6301ad0c25
+    audioName: 
+    audioDescription: 
+    clip: {fileID: 8300000, guid: c5dba7646f5b0324088579b7ce1ef68b, type: 3}
+    type: 1
+    volume: 0.8
+    priority: 200
+    playOnAwake: 0
+    loop: 0
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  JumpSound:
+    id_: e98405ce-587a-4985-8844-28a7899a9aef
+    audioName: "\u89D2\u8272\u8DF3\u8DC3\u97F3\u6548"
+    audioDescription: 
+    clip: {fileID: 8300000, guid: d24528f93cf3ae746955dcb32ae0a4d9, type: 3}
+    type: 1
+    volume: 1
+    priority: 150
+    playOnAwake: 0
+    loop: 0
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  WallJumpVelocity: 23
+  WallJumpTime: 0.2
+  WallJumpAngle: {x: 1, y: 2}
+  CoyoteTime: 0.2
+  AirControlXMultiplier: 0.8
+  VariableJumpHeightMultiplier: 0.5
+  WallSlideVelocity: 2
+  WallSlideSound:
+    id_: f4b7a273-1831-42b8-93e1-3f51b0b75b89
+    audioName: 
+    audioDescription: 
+    clip: {fileID: 8300000, guid: 4bd3c67fc288bd94c8216c48f59e0cda, type: 3}
+    type: 1
+    volume: 1
+    priority: 128
+    playOnAwake: 0
+    loop: 1
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  WallClimbVelocity: 3
+  WallClimbSound:
+    id_: 38c9269f-962e-42e2-b47b-9f834e835ce9
+    audioName: 
+    audioDescription: 
+    clip: {fileID: 8300000, guid: 778d866c4865cef499d82d834b953a94, type: 3}
+    type: 1
+    volume: 1
+    priority: 128
+    playOnAwake: 0
+    loop: 1
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  WallLedgeClimbSound:
+    id_: 4cdf2a80-a92b-4c9d-98f0-fcd83975d61c
+    audioName: 
+    audioDescription: 
+    clip: {fileID: 8300000, guid: 680df0d360f63834b882d0ef98460487, type: 3}
+    type: 1
+    volume: 1
+    priority: 128
+    playOnAwake: 0
+    loop: 0
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  StartOffset: {x: 0.45, y: 0.9}
+  StopOffset: {x: 0.4, y: 0.75}
+  DashCoolDown: 0.5
+  DashMaxHoldTime: 1.5
+  DashHoldTimeScale: 0.25
+  DashTime: 0.2
+  DashVelocity: 30
+  DashDrag: 10
+  DashEndYMultiplier: 0.2
+  DashDistBetweenAfterImages: 0.5
+  DashSound:
+    id_: deb8fa8d-cf55-44b1-b9a7-9ed0aa5affda
+    audioName: "\u89D2\u8272\u51B2\u523A\u97F3\u6548"
+    audioDescription: 
+    clip: {fileID: 8300000, guid: 3ab8fe45db78f39449407ff1d09f6a25, type: 3}
+    type: 0
+    volume: 1
+    priority: 128
+    playOnAwake: 0
+    loop: 0
+    pitch: 1
+    is3D: 0
+    spatialBlend: 0
+    maxDistance: 500
+  CrouchMovementVelocity: 5
+  CrouchColliderHeight: 0.8
+  CrouchColliderOffset: {x: 0, y: 0}
+  PlatformRecoveryTime: 0.45

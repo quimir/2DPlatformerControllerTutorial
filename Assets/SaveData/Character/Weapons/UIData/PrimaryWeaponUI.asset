@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc8723a20a7ce8f4b8a3aa009cac1053, type: 3}
+  m_Name: PrimaryWeaponUI
+  m_EditorClassIdentifier: 
+  OnWeaponUIShaker:
+    m_PersistentCalls:
+      m_Calls: []
+  OnWeaponCoolStart:
+    m_PersistentCalls:
+      m_Calls: []
+  OnWeaponChangeImage:
+    m_PersistentCalls:
+      m_Calls: []

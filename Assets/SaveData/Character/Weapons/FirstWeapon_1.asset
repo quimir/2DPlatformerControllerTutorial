@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1571112e318140bbbb587ac948a4bc4e, type: 3}
+  m_Name: FirstWeapon_1
+  m_EditorClassIdentifier: 
+  guid_: 
+  WeaponIcon: {fileID: 4505764762537584597, guid: b9c15fe664d963141829d8bb611659a4, type: 3}
+  WeaponName: 
+  Description: 
+  Highlights: []
+  Stats: []
+  weapon_animator_controller_: {fileID: 9100000, guid: a3c3d9baaf3c928459c17508e1d15eaa, type: 2}
+  base_animator_controller_: {fileID: 22100000, guid: cfa3b3c63e905484e9e7a6390e7035aa, type: 2}
+  number_of_attacks_: 3
+  component_data_:
+  - rid: 6594948096858521757
+  - rid: 6594948100422893568
+  - rid: 6594948100422893569
+  - rid: 6594948100422893647
+  references:
+    version: 2
+    RefIds:
+    - rid: 6594948096858521757
+      type: {class: WeaponMovementData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponMovementData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          direction_: {x: 1, y: 0}
+          velocity_: 3
+        - name_: 
+          DebugMode: 0
+          description_: 
+          direction_: {x: 1, y: 0}
+          velocity_: 5
+        - name_: 
+          DebugMode: 0
+          description_: 
+          direction_: {x: 1, y: 2}
+          velocity_: 10
+    - rid: 6594948100422893568
+      type: {class: WeaponDamageData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponDamageData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          DamageEffect: {fileID: 0}
+          amount_: 5
+          endurance_decline_: 0
+          cooldown_: 0
+        - name_: 
+          DebugMode: 0
+          description_: 
+          DamageEffect: {fileID: 0}
+          amount_: 5
+          endurance_decline_: 0
+          cooldown_: 0
+        - name_: 
+          DebugMode: 0
+          description_: 
+          DamageEffect: {fileID: 0}
+          amount_: 5
+          endurance_decline_: 0
+          cooldown_: 0
+        critical_chance_: 0.2
+        critical_multiplier_: 1.2
+        EffectSourceType: 1
+    - rid: 6594948100422893569
+      type: {class: WeaponActionHitBoxData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponActionHitBoxData
+        base_data_:
+          name_: 
+          DebugMode: 0
+          description_: 
+        detection_mask_:
+          serializedVersion: 2
+          m_Bits: 512
+    - rid: 6594948100422893647
+      type: {class: WeaponAttackCameraShakeData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponAttackCameraShakeData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          OnEnterShake:
+            Shape: 4
+            Duration: 0.1
+            Velocity: {x: 0.1, y: 0.2, z: 0}
+          EnableHitShake: 0
+          OnHitShake:
+            Shape: 0
+            Duration: 0
+            Velocity: {x: 0, y: 0, z: 0}
+          EnableChargeShake: 0
+          ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
+          ChargeIntensityCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          ChargeShakeInterval: 0.1
+        - name_: 
+          DebugMode: 0
+          description_: 
+          OnEnterShake:
+            Shape: 4
+            Duration: 0.1
+            Velocity: {x: 0.1, y: 0.2, z: 0}
+          EnableHitShake: 0
+          OnHitShake:
+            Shape: 0
+            Duration: 0
+            Velocity: {x: 0, y: 0, z: 0}
+          EnableChargeShake: 0
+          ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
+          ChargeIntensityCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          ChargeShakeInterval: 0.1
+        - name_: 
+          DebugMode: 0
+          description_: 
+          OnEnterShake:
+            Shape: 4
+            Duration: 0.1
+            Velocity: {x: 0.3, y: 0.4, z: 0}
+          EnableHitShake: 0
+          OnHitShake:
+            Shape: 0
+            Duration: 0
+            Velocity: {x: 0, y: 0, z: 0}
+          EnableChargeShake: 0
+          ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
+          ChargeIntensityCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          ChargeShakeInterval: 0.1
+        camera_shake_event_: {fileID: 0}

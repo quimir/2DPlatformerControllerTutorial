@@ -1,0 +1,365 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1571112e318140bbbb587ac948a4bc4e, type: 3}
+  m_Name: Bow_1
+  m_EditorClassIdentifier: 
+  guid_: 
+  WeaponIcon: {fileID: 5953923354035733431, guid: 3cfd270a9d6aff44eba523d0ab4b6296, type: 3}
+  WeaponName: "\u6728\u8D28\u5F13\u7BAD"
+  Description: "\u5F13\u7BAD\u6B66\u5668\uFF0C\u62FF\u53D6\u4E4B\u540E\u5177\u6709\u84C4\u529B\u7684\u6548\u679C"
+  Highlights: []
+  Stats: []
+  weapon_animator_controller_: {fileID: 9100000, guid: a8119371c35378f428a51203787177eb, type: 2}
+  base_animator_controller_: {fileID: 9100000, guid: 3e5bdee93cade784ca891cf0a1ab25bb, type: 2}
+  number_of_attacks_: 1
+  component_data_:
+  - rid: 6594947902001119374
+  - rid: 6594947902001119419
+  - rid: 6594947939540926608
+  - rid: 6594947939540926936
+  - rid: 6594947992060952898
+  - rid: 6594948006301925502
+  - rid: 6594948006301925505
+  - rid: 6594948006301925561
+  - rid: 6594948082907218097
+  references:
+    version: 2
+    RefIds:
+    - rid: 6594947902001119374
+      type: {class: ProjectileWeaponData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: ProjectileWeaponData
+        base_data_:
+          name_: 
+          DebugMode: 0
+          description_: 
+          ProjectilePrefab: {fileID: 3618234208532219561, guid: 1bd0c58f336c8f54492d10ec0467f605, type: 3}
+          ProjectileData: {fileID: 11400000, guid: f02d684325f1b4749a9802fec4925fb4, type: 2}
+          AmmoTypeData: {fileID: 11400000, guid: f931d480ed5caae4a979131724984b32, type: 2}
+          InitialSpeed: 20
+          AmmoCount: 10
+          NoAmmoSound:
+            id_: d8deb030-951c-45fb-b898-29a5dd6cd26e
+            audioName: "\u6728\u5F13\u7BAD\u5F39\u836F\u4E3A\u7A7A"
+            audioDescription: 
+            clip: {fileID: 8300000, guid: 115ffe005aa86ed4b93b6c7118c7a392, type: 3}
+            type: 1
+            volume: 1
+            priority: 128
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+          CanChainFire: 0
+          ChainFireCount: 3
+          ChainFireDelay: 0.1
+          EnableCharging: 1
+          ChargeSpeedBonusPerSecond: 3
+          MaxChargeSpeedBonus: 40
+          SpreadAngle: 20
+          CanBePickedUp: 1
+          AmmoToReload: 1
+          PickupDelay: 0.5
+          PickupLayer:
+            serializedVersion: 2
+            m_Bits: 4096
+          ReloadSound:
+            id_: 8734b95a-00c7-4fc2-aa54-bd35e6105d60
+            audioName: 
+            audioDescription: 
+            clip: {fileID: 8300000, guid: f1135efbcd3752d4282d8b7de615bab4, type: 3}
+            type: 1
+            volume: 0.6
+            priority: 100
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+    - rid: 6594947902001119419
+      type: {class: WeaponMovementData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponMovementData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          direction_: {x: 1, y: 0}
+          velocity_: 1
+    - rid: 6594947939540926608
+      type: {class: ComponentDataApplyBuffs, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: ComponentDataApplyBuffs
+        BuffsToApply:
+        - {fileID: 11400000, guid: e9f5bcc112b438d4093e73289ed5bc3c, type: 2}
+    - rid: 6594947939540926936
+      type: {class: WeaponDamageData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponDamageData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          DamageEffect: {fileID: 461453629188333892, guid: c1098093140265041ab8729b251bd5c7, type: 3}
+          amount_: 10
+          endurance_decline_: 10
+          cooldown_: 0
+        critical_chance_: 0.2
+        critical_multiplier_: 1.2
+        EffectSourceType: 1
+    - rid: 6594947992060952898
+      type: {class: WeaponAudioData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponAudioData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          EnableActionAudio: 1
+          ActionAudio:
+            id_: 0d61fe07-a901-4d54-9e1c-25ceb95b5a93
+            audioName: 
+            audioDescription: 
+            clip: {fileID: 8300000, guid: bb37627e63357474fb3936c84246874c, type: 3}
+            type: 1
+            volume: 1
+            priority: 128
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+          EnableChargeAudio: 1
+          ChargeAudio:
+            OnChargeStart:
+              id_: f791742c-0e85-4094-9637-ef2dd5d7f728
+              audioName: 
+              audioDescription: 
+              clip: {fileID: 8300000, guid: bb37627e63357474fb3936c84246874c, type: 3}
+              type: 1
+              volume: 1
+              priority: 128
+              playOnAwake: 0
+              loop: 0
+              pitch: 1
+              is3D: 0
+              spatialBlend: 0
+              maxDistance: 500
+            OnChargeLoop:
+              id_: 8137eb63-86c7-45b3-ad27-a7fda8db8794
+              audioName: 
+              audioDescription: 
+              clip: {fileID: 0}
+              type: 0
+              volume: 1
+              priority: 128
+              playOnAwake: 0
+              loop: 0
+              pitch: 1
+              is3D: 0
+              spatialBlend: 0
+              maxDistance: 500
+            OnChargeFinish:
+              id_: 83ca0760-4295-403f-a4bf-e153d7efcf1d
+              audioName: 
+              audioDescription: 
+              clip: {fileID: 8300000, guid: c253cf9e55bb5544aace3738484ad8d1, type: 3}
+              type: 1
+              volume: 1
+              priority: 128
+              playOnAwake: 0
+              loop: 0
+              pitch: 1
+              is3D: 0
+              spatialBlend: 0
+              maxDistance: 500
+          EnableHitAudio: 1
+          HitAudioTrigger: 1
+          HitAudio:
+            id_: 659d1ba4-bd52-41ae-abe1-9fc528387756
+            audioName: 
+            audioDescription: 
+            clip: {fileID: 8300000, guid: 4bc70ad3be6c239469c39e8dd917030d, type: 3}
+            type: 1
+            volume: 1
+            priority: 200
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+          CriticalHitAudio:
+            id_: 8c98f491-43b9-4069-9854-8aed5ef7255e
+            audioName: 
+            audioDescription: 
+            clip: {fileID: 0}
+            type: 0
+            volume: 1
+            priority: 128
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+          HitInvincibleAudio:
+            id_: 5526583f-4570-48c1-837f-8b643a1e2fd3
+            audioName: 
+            audioDescription: 
+            clip: {fileID: 0}
+            type: 0
+            volume: 1
+            priority: 128
+            playOnAwake: 0
+            loop: 0
+            pitch: 1
+            is3D: 0
+            spatialBlend: 0
+            maxDistance: 500
+        player_audio_event_: {fileID: 11400000, guid: b75a5f31c03aca44ab90b5b4cdf47a3d, type: 2}
+    - rid: 6594948006301925502
+      type: {class: WeaponChargeData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponChargeData
+        ChargeByValue: 0
+        MaxChargeTime: 1
+        MinChargeTime: 1
+        HoldAnimationBoolName: Hold
+        BuffToApplyOnCharge: {fileID: 0}
+        CooldownCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0.4711006
+            outSlope: 0.4711006
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 0.6051193
+            value: 0.28507206
+            inSlope: 1.1407957
+            outSlope: 1.1407957
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 1.8104908
+            outSlope: 1.8104908
+            tangentMode: 34
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        CooldownMaxValue: 3
+    - rid: 6594948006301925505
+      type: {class: WeaponActionHitBoxData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponActionHitBoxData
+        base_data_:
+          name_: 
+          DebugMode: 0
+          description_: 
+        detection_mask_:
+          serializedVersion: 2
+          m_Bits: 512
+    - rid: 6594948006301925561
+      type: {class: WeaponAttackCameraShakeData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponAttackCameraShakeData
+        base_data_:
+        - name_: 
+          DebugMode: 0
+          description_: 
+          OnEnterShake:
+            Shape: 4
+            Duration: 0.1
+            Velocity: {x: 0.1, y: 0.1, z: 0}
+          EnableHitShake: 1
+          OnHitShake:
+            Shape: 4
+            Duration: 0.2
+            Velocity: {x: 0.3, y: 0.3, z: 0}
+          EnableChargeShake: 1
+          ChargeBaseVelocity: {x: 0.2, y: 0.2, z: 0}
+          ChargeIntensityCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 2
+              outSlope: 2
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 0
+          ChargeShakeInterval: 0.1
+        camera_shake_event_: {fileID: 11400000, guid: 1c9d6a646bd6e514a8e84717cff07ba3, type: 2}
+    - rid: 6594948082907218097
+      type: {class: WeaponActionUIShakeData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
+      data:
+        name_: WeaponActionUIShakeData
+        base_data_: []
+        IsVibration: 1
+        VibrationMode: 1
+        VibrationCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 2
+            outSlope: 2
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        VibrationMax: 10
+        VibrationDuration: 0.2
