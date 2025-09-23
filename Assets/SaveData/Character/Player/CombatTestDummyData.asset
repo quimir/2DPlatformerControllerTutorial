@@ -18,7 +18,7 @@ MonoBehaviour:
   Level: 2
   IsInvincible: 1
   InvincibleTime: 0.7
-  IsBlinking: 0
+  IsBlinking: 1
   Blinks: 4
   BlinkBuff: {fileID: 11400000, guid: 15cc6f46e39abfd46a047d433db89fb8, type: 2}
   BaseDamageReduction: 0

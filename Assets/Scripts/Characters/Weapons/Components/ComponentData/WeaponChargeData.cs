@@ -1,6 +1,7 @@
 using System;
 using Characters.Buff.BuffData;
 using Characters.Weapons.Core;
+using Characters.Weapons.Core.WeaponInterface;
 using UnityEngine;
 
 namespace Characters.Weapons.Components.ComponentData

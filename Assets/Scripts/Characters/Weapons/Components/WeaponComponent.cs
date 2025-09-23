@@ -39,16 +39,31 @@ namespace Characters.Weapons.Components
             weapon_manager_ = GetComponentInParent<WeaponManager>();
         }
 
+        /// <summary>
+        /// Activates the attack phase of the weapon component. This method sets up the state for initiating
+        /// weapon-specific behaviors and interactions later to the attack starting phase. It can be overridden
+        /// in derived classes for implementing additional functionality related to the start of the attack phase.
+        /// </summary>
         protected virtual void HandleEnter()
         {
             is_attack_active_ = true;
         }
 
+        /// <summary>
+        /// Deactivates the attack phase of the weapon component. This method manages the state change for
+        /// concluding weapon-related behaviors initiated during the attack phase. It can be overridden in derived
+        /// classes to include additional functionality specific to the end of the attack phase.
+        /// </summary>
         protected virtual void HandleExit()
         {
             is_attack_active_ = false;
         }
-        
+
+        /// <summary>
+        /// Initializes the weapon component by performing necessary setup operations. This method prepares the component
+        /// to interact with the weapon data, weapon manager, and other associated systems. It can be overridden in
+        /// derived classes to extend initialization behavior with component-specific logic.
+        /// </summary>
         public virtual void Init()
         {}
 
@@ -71,6 +86,20 @@ namespace Characters.Weapons.Components
             weapon_.OnCooldownFinished.AddListener(HandleCooldownFinished);
             
             weapon_manager_?.RegisterComponent(this);
+            WeaponGenerator.OnWeaponGenerated += HandleWeaponGenerated;
+        }
+
+        /// <summary>
+        /// 当外部武器被更换的时候激活这个函数，这个事件会早于Start进行激活，可以在这个事件当中获取一些基本引用，以避免因为武器的更换而导致
+        /// 无法重定向的行为出现
+        /// </summary>
+        /// <param name="obj">更换的武器抽象基类，这个抽象基类可以辅助判断是否更换的是该武器</param>
+        protected virtual void HandleWeaponGenerated(WeaponBase obj)
+        {
+            if (obj!=weapon_)
+            {
+                return;
+            }
         }
 
         protected virtual void HandleCooldownFinished()
@@ -92,6 +121,7 @@ namespace Characters.Weapons.Components
             OnDeactivated?.Invoke(this);
             
             weapon_manager_?.UnregisterComponent(this);
+            WeaponGenerator.OnWeaponGenerated -= HandleWeaponGenerated;
         }
     }
 

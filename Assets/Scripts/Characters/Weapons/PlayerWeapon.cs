@@ -1,5 +1,6 @@
 using System;
 using Characters.Weapons.Core;
+using Characters.Weapons.Core.WeaponInterface;
 using Characters.Weapons.Data;
 using ExTools;
 using UnityEngine;
@@ -35,7 +36,7 @@ namespace Characters.Weapons
         {
             base.Awake();
 
-            subclass_animator_ = this;
+            SubclassAnimator = this;
 
             if (!base_game_object_) base_game_object_ = transform.Find("Base").gameObject;
             if (!weapon_sprite_game_object_) weapon_sprite_game_object_ = transform.Find("WeaponSprite").gameObject;

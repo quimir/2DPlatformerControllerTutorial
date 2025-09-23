@@ -1,122 +1,66 @@
 using System;
+using Characters.Core;
+using Characters.Interfaces;
 using Characters.Weapons.Components.ComponentData.AttackData;
+using Characters.Weapons.Core;
+using Characters.Weapons.Core.WeaponInterface;
 using Characters.Weapons.Data;
+using Characters.Weapons.ProjectileWeapon.Data;
 using ExTools;
 using Manager;
 using UnityEngine;
-using UnityEngine.Serialization;
 using AudioManager = Audio.AudioManager;
+using Random = UnityEngine.Random;
 
 namespace Characters.Weapons.ProjectileWeapon
 {
-    public enum ProjectileState
-    {
-        kFlying,
-        kStuck
-    }
-
+    /// <summary>
+    /// Represents the base class for projectile behavior within the game, providing fundamental
+    /// movement, collision handling, and lifecycle management functionality to be extended by specific projectile types.
+    /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-    public class Projectile : MonoBehaviour
+    public abstract class Projectile : MonoBehaviour, IProjectile,IDeflectable
     {
-        private float current_speed_;
-        private float life_time_;
-        private float distance_travelled_;
-        private bool is_active_;
-
-        #region 数据源
-
+        protected Rigidbody2D rb_;
         protected ProjectileComponentData config_data_;
-        protected ProjectileData_SO projectile_config_data_;
+        protected BaseProjectileData_SO projectile_config_data_;
+        protected WeaponBase owner_weapon_base_;
+        protected EffectPayload_SO effect_payload_;
+        protected int facing_direction_;
+        protected float current_speed_;
+        protected bool is_active_;
+
+        // 私有成员变量，管理生命周期
+        private float life_timer_since_launch_;
         private GameObject origin_prefab_;
-        public GameObject Owner { get; private set; }
-        public AmmoType_SO AmmoType { get; private set; }
-
-        #endregion
-
-        private Rigidbody2D rb_;
-
-        private int facing_direction_;
-
-        private float vertical_velocity_; // 新增：用于追踪垂直速度
-
-        protected ProjectileState current_state_;
-        private float stuck_timer_;
-
-        [SerializeField] protected Collider2D damage_collider_;
-
-        [SerializeField] public Collider2D PickupCollider;
-
-        public event Action OnPickupObject;
-
-        public bool CanBePickedUp =>
-            config_data_.CanBePickedUp && current_state_ == ProjectileState.kStuck &&
-            life_timer_since_launch_ >= pickup_delay;
-
-        public int AmmoToReload => config_data_.AmmoToReload;
-
         private int origin_layer_;
 
-        private float pickup_delay = 0.5f;
-        private float life_timer_since_launch_;
-
-        // OnAttackObject 事件现在传递击中的碰撞体，以便逻辑处理方知道击中了谁。
+        public GameObject Owner { get; private set; }
+        public AmmoType_SO AmmoType { get; private set; }
         public event Action<Collider2D> OnAttackObject;
-
-        // OnDeactivated 事件，用于通知所有监听者此对象即将返回对象池，请解除引用。
         public event Action<Projectile> OnDeactivated;
+        public event Action OnPickupObject;
 
-        private void Awake()
+        [SerializeField] [Tooltip("造成伤害的Collider")]
+        protected Collider2D damage_collider_;
+
+        [SerializeField] [Tooltip("用于回收的Collider")]
+        protected Collider2D pickup_collider_;
+
+        public virtual bool CanBePickedUp => config_data_.CanBePickedUp;
+        public int AmmoToReload => config_data_.AmmoToReload;
+
+        #region Unity生命周期 & 核心逻辑
+
+        protected virtual void Awake()
         {
             rb_ = GetComponent<Rigidbody2D>();
-
-            // 确保碰撞器被正确引用
-            if (damage_collider_ == null || PickupCollider == null)
-                Debug.LogError("Projectile prefab must have both Damage and Pickup colliders assigned!", this);
-
-            origin_layer_ = PickupCollider.gameObject.layer;
+            if (pickup_collider_) origin_layer_ = pickup_collider_.gameObject.layer;
         }
 
-        private void Start()
+        protected virtual void Start()
         {
             rb_.bodyType = RigidbodyType2D.Kinematic;
-        }
-
-        public virtual void Launch(ProjectileComponentData data, GameObject owner, AmmoType_SO ammoType,
-            float initialBonusSpeed, int facing_direction,
-            GameObject originalPrefab)
-        {
-            config_data_ = data;
-            origin_prefab_ = originalPrefab;
-            facing_direction_ = facing_direction;
-            this.Owner = owner;
-            this.AmmoType = ammoType;
-            projectile_config_data_ = config_data_.ProjectileData;
-
-            // 重置状态
-            life_time_ = 0f;
-            distance_travelled_ = 0f;
-            current_speed_ = config_data_.InitialSpeed + initialBonusSpeed;
-            is_active_ = true;
-
-            if (projectile_config_data_.UseParabolicArc)
-                vertical_velocity_ = projectile_config_data_.InitialUpwardVelocity;
-            else
-                vertical_velocity_ = 0f;
-
-            // 初始化状态
-            current_state_ = ProjectileState.kFlying;
-            stuck_timer_ = 0f;
-
-            // 启用物理模拟和伤害判定
-            rb_.bodyType = RigidbodyType2D.Kinematic;
-            rb_.simulated = true;
-            damage_collider_.enabled = true;
-            // 回收碰撞器在飞行时禁用
-            PickupCollider.enabled = false;
-
-            pickup_delay = config_data_.PickupDelay;
-
-            rb_.linearVelocity = new Vector2(facing_direction * current_speed_, vertical_velocity_);
         }
 
         protected virtual void FixedUpdate()
@@ -124,105 +68,72 @@ namespace Characters.Weapons.ProjectileWeapon
             if (!is_active_) return;
 
             life_timer_since_launch_ += Time.fixedDeltaTime;
-
-            if (current_state_ == ProjectileState.kFlying)
-                UpdateFlyingState();
-            else
-                UpdateStuckState();
-        }
-
-        private void UpdateStuckState()
-        {
-            stuck_timer_ += Time.fixedDeltaTime;
-            if (stuck_timer_ >= projectile_config_data_.StuckLifetime) Deactivate();
-        }
-
-        private void UpdateFlyingState()
-        {
-            if (projectile_config_data_.UseParabolicArc)
-                // 垂直速度持续受到重力影响而减少
-                vertical_velocity_ -= projectile_config_data_.Gravity * Time.fixedDeltaTime;
-
-            // 更新水平速度
-            switch (projectile_config_data_.Mode)
-            {
-                case FlightMode.Decelerating:
-                    current_speed_ *= 1 - projectile_config_data_.DecelerationRate * Time.fixedDeltaTime;
-                    break;
-            }
-
-            rb_.linearVelocity = new Vector2(facing_direction_ * current_speed_, vertical_velocity_);
-
-            // --- 生命周期的检查保持不变 ---
-            life_time_ += Time.fixedDeltaTime;
-            if (life_time_ >= projectile_config_data_.MaxLifetime)
+            if (life_timer_since_launch_ >= projectile_config_data_.MaxLifetime)
             {
                 Deactivate();
                 return;
             }
 
-            if (projectile_config_data_.Mode == FlightMode.ConstantVelocity)
-            {
-                distance_travelled_ += rb_.linearVelocity.magnitude * Time.fixedDeltaTime;
-                if (distance_travelled_ >= projectile_config_data_.MaxDistance)
-                {
-                    Deactivate();
-                    return;
-                }
-            }
-
-            // 调整朝向
-            if (rb_.linearVelocity.magnitude > 0.1f)
-            {
-                var angle = Mathf.Atan2(rb_.linearVelocity.y, rb_.linearVelocity.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
-            }
+            UpdateMovement(Time.fixedDeltaTime);
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
+        protected virtual void OnTriggerEnter2D(Collider2D other)
         {
-            if (current_state_ != ProjectileState.kFlying || !is_active_) return;
+            if (!is_active_ || !owner_weapon_base_) return;
 
-            var should_deactivate = false;
-
-            if ((projectile_config_data_.DamageableLayers.value & (1 << other.gameObject.layer)) > 0)
-            {
-                OnAttackObject?.Invoke(other);
-
-                if (projectile_config_data_.CanStickToTargetLayer && projectile_config_data_.CanStick)
-                    Stick(other.transform);
-                else
-                    should_deactivate = true;
-            }
-
-            if (projectile_config_data_.CanStick &&
-                (projectile_config_data_.StickableLayers.value & (1 << other.gameObject.layer)) > 0)
-                Stick(other.transform);
-
-            if (should_deactivate) Deactivate();
+            // 模板方法：将具体的碰撞处理委托给子类
+            HandleCollision(other);
         }
 
-        protected virtual void Stick(Transform parent)
+        #endregion
+
+        #region 抽象方法 (子类必须实现)
+
+        /// <summary>
+        /// 更新飞行物的移动逻辑，每物理帧调用。
+        /// </summary>
+        /// <param name="fixedDeltaTime">物理帧的时间间隔</param>
+        protected abstract void UpdateMovement(float fixedDeltaTime);
+
+        /// <summary>
+        /// 处理碰撞逻辑。
+        /// </summary>
+        /// <param name="other">碰到的碰撞体</param>
+        protected abstract void HandleCollision(Collider2D other);
+
+        /// <summary>
+        /// 子类初始化的扩展点，在Launch方法中被调用。
+        /// </summary>
+        protected abstract void OnLaunch();
+
+        #endregion
+
+        #region 公共接口实现
+
+        public virtual void Launch(ProjectileComponentData data, WeaponBase owner_weapon_base, AmmoType_SO ammoType,
+            EffectPayload_SO effectPayload,
+            float initialBonusSpeed, int facing_direction,
+            GameObject originalPrefab)
         {
-            // --- 切换到粘滞状态 ---
-            current_state_ = ProjectileState.kStuck;
+            config_data_ = data;
+            projectile_config_data_ = config_data_.ProjectileData;
+            owner_weapon_base_ = owner_weapon_base;
+            Owner = owner_weapon_base.transform.root.gameObject;
+            AmmoType = ammoType;
+            effect_payload_ = effectPayload;
+            facing_direction_ = facing_direction;
+            origin_prefab_ = originalPrefab;
 
-            // 1. 停止所有物理活动
-            rb_.linearVelocity = Vector2.zero;
+            current_speed_ = config_data_.InitialSpeed + initialBonusSpeed;
+            life_timer_since_launch_ = 0f;
+            is_active_ = true;
 
-            // 2. 禁用伤害碰撞器
-            damage_collider_.enabled = false;
+            rb_.bodyType = RigidbodyType2D.Kinematic;
+            rb_.simulated = true;
+            damage_collider_.enabled = true;
+            if (pickup_collider_) pickup_collider_.enabled = false;
 
-            // 3. 启用回收碰撞器 (如果允许回收)
-            if (config_data_.CanBePickedUp)
-            {
-                PickupCollider.enabled = true;
-                PickupCollider.isTrigger = true;
-                PickupCollider.gameObject.layer = config_data_.PickupLayer.LayerMaskToLayer();
-            }
-
-            // 4. 将自己变成被击中物体的子对象，实现跟随移动
-            transform.SetParent(parent, true); // true表示保持世界坐标
+            OnLaunch();
         }
 
         public void OnPickup()
@@ -230,36 +141,101 @@ namespace Characters.Weapons.ProjectileWeapon
             if (CanBePickedUp)
             {
                 OnPickupObject?.Invoke();
-                AudioManager.Instance.PlayAudio(config_data_.ReloadSound, transform.position);
+                AudioManager.Instance.PlayAudio(AmmoType.ReloadAudio, transform.position);
                 Deactivate();
             }
         }
 
-        private void Deactivate()
+        #endregion
+
+        #region 核心辅助方法
+
+        /// <summary>
+        /// Reports a standard hit when the projectile collides with a target.
+        /// </summary>
+        /// <param name="target_collider">The collider of the target that the projectile has hit.</param>
+        /// <param name="impact_data_index">The index of the impact data to be used (default is 0).</param>
+        protected void ReportStandardHit(Collider2D target_collider, int impact_data_index = 0)
+        {
+            if (target_collider.TryGetComponent<CharacterHitbox>(out var hitbox))
+            {
+                var target_core = hitbox.CharacterCore;
+                var is_crit = false;
+                var is_hit = false;
+
+                if (effect_payload_) is_crit = Random.value <= effect_payload_.CriticalChance;
+
+                if (target_core.TryGetCharacterComponent<IDamageable>(out var damageable))
+                    is_hit = !damageable.IsInvincible;
+
+                var hit_result = new HitResult(owner_weapon_base_, effect_payload_,
+                    owner_weapon_base_.CoreGameObject.GetComponent<CharacterCore>(), target_core,
+                    target_collider.ClosestPoint(transform.position), target_collider.gameObject, gameObject, is_crit,
+                    is_hit,
+                    impact_data_index);
+
+                owner_weapon_base_.InitiateHit(hit_result);
+                OnAttackObject?.Invoke(target_collider);
+            }
+        }
+
+        /// <summary>
+        /// 重置所有的信息，并且将其返回到对象池当中
+        /// </summary>
+        protected void Deactivate()
         {
             if (!is_active_) return;
 
-            // 通知所有外部监听者，此对象即将被回收
+            is_active_ = false;
+
             OnDeactivated?.Invoke(this);
 
             OnAttackObject = null;
             OnDeactivated = null;
             OnPickupObject = null;
 
-            is_active_ = false;
-            rb_.linearVelocity = Vector2.zero;
+            if (rb_.bodyType != RigidbodyType2D.Static)
+            {
+                rb_.linearVelocity = Vector2.zero;
+                rb_.angularVelocity = 0f;
+            }
 
-            if (config_data_.CanBePickedUp) PickupCollider.gameObject.layer = origin_layer_;
-            // 归还对象池前，解除父子关系，否则会污染对象池
+            if (config_data_.CanBePickedUp && pickup_collider_)
+                pickup_collider_.gameObject.layer = origin_layer_;
+
             transform.SetParent(null);
-
             transform.rotation = Quaternion.identity;
             transform.localScale = Vector3.one;
 
+            // 归还池化对象
             if (GameObjectInstanceManager.IsInitialized && origin_prefab_)
                 GameObjectInstanceManager.Instance.ReturnGameObjectInstance(origin_prefab_, gameObject);
             else
                 Destroy(gameObject);
+        }
+
+        #endregion
+
+        #region 动画事件相关
+
+        public virtual void OnAnimationFinished()
+        {
+            Deactivate();
+        }
+
+        #endregion
+
+        public virtual void OnBlocked(GameObject blocker)
+        {
+            Deactivate();
+        }
+
+        public virtual void OnParried(GameObject parrier)
+        {
+            facing_direction_ *= -1;
+            Owner = parrier;
+            owner_weapon_base_ = null;
+            current_speed_ *= 1.5f;
         }
     }
 }

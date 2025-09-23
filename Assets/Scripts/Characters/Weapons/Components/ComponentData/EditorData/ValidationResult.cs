@@ -1,6 +1,6 @@
 namespace Characters.Weapons.Components.ComponentData.EditorData
 {
-    public class ValidationResult
+    public struct ValidationResult
     {
         public readonly string Message;
         public readonly ValidationLevel Level;

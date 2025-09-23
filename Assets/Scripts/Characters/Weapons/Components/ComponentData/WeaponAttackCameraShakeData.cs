@@ -2,16 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Characters.Weapons.Components.ComponentData.AttackData;
+using Characters.Weapons.Components.ComponentData.EditorData;
 using Characters.Weapons.Core;
 using Scenes.Camera.Data;
 using UnityEngine;
+using UnityEngine.Serialization;
+using ValidationLevel = Characters.Weapons.Components.ComponentData.EditorData.ValidationLevel;
 
 namespace Characters.Weapons.Components.ComponentData
 {
     [Serializable]
     public class WeaponAttackCameraShakeData:WeaponComponentData<AttackCameraShakeData>
     {
-        public CameraShakeEvent camera_shake_event_;
+        [FormerlySerializedAs("camera_shake_event_")] public CameraShakeEvent_SO cameraShakeEventSo;
         public override Type ComponentDependencyType => typeof(WeaponCameraShakeComponent);
         
         public override IEnumerable<Type> GetRequiredDataDependencies()
@@ -22,9 +25,17 @@ namespace Characters.Weapons.Components.ComponentData
                 list.Add(typeof(WeaponChargeData));
             }
 
-            if (BaseData.Any(n=>n.EnableHitShake))
+            return list;
+        }
+
+        public override List<ValidationResult> OnValidate()
+        {
+            List<ValidationResult> list = new List<ValidationResult>();
+
+            if (!cameraShakeEventSo)
             {
-                list.Add(typeof(WeaponActionHitBoxData));
+                var shake_event_ = new ValidationResult("警告，目前没有配置相机震动事件", ValidationLevel.Warning);
+                list.Add(shake_event_);
             }
 
             return list;

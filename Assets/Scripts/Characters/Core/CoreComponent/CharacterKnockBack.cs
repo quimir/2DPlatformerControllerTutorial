@@ -13,12 +13,12 @@ namespace Characters.Core.CoreComponent
         [Tooltip("达到不了最低击退力度，需要对力衰减多少")] [Range(0.1f, 1f)]
         public float KnockBackDecay=0.1f;
 
-        [SerializeField] [Tooltip("是否可以连续击退")] private bool can_consecutive_repels_;
+        [SerializeField] [Tooltip("是否可以连续击退")] protected bool can_consecutive_repels_;
 
-        private bool is_knockback_active_;
+        protected bool is_knockback_active_;
 
         [SerializeField] [Tooltip("最大击退时间，在这个时间内除非可以连续击退否则不处理击退逻辑")]
-        private float max_knockback_timer_ = 0.2f;
+        protected float max_knockback_timer_ = 0.2f;
 
         private CharacterMovement movement_;
         private CharacterCollisionSenses senses_;
@@ -29,7 +29,7 @@ namespace Characters.Core.CoreComponent
             senses_ = character_core_.GetCharacterComponent<CharacterCollisionSenses>();
         }
 
-        public void KnockBack(Vector3 knockback_direction, float strength, ForceMode2D fore_mode = ForceMode2D.Impulse)
+        public virtual void KnockBack(Vector3 knockback_direction, float strength, ForceMode2D fore_mode = ForceMode2D.Impulse)
         {
             if (!IsKnockBack) return;
 

@@ -1,25 +1,33 @@
 using System;
+using Characters.Buff.EffectData;
+using Characters.Interfaces;
 
 namespace Characters.Core.CoreComponent
 {
     public class CharacterDeath:CharacterComponent
     {
-        private CharacterHealthComponent component;
+        private IDamageable component;
 
-        private void Start()
+        protected virtual void Start()
         {
-            component=character_core_.GetCharacterComponent<CharacterHealthComponent>();
-            component.OnDeath += OnCharacterDeath;
+            if (character_core_.TryGetCharacterComponent<IDamageable>(out var damageable))
+            {
+                component = damageable;
+                component.OnDeath += OnCharacterDeath;
+            }
         }
 
-        private void OnCharacterDeath()
+        protected virtual void OnCharacterDeath(EffectContext obj)
         {
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
-            component.OnDeath -= OnCharacterDeath;       
+            if (character_core_.TryGetCharacterComponent<IDamageable>(out var damageable))
+            {
+                component.OnDeath -= OnCharacterDeath;       
+            }
         }
     }
 }

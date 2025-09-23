@@ -34,25 +34,53 @@ namespace UI.PlayerWeapon
             cooldown_time_ = cooldown_time;
             toral_duration_ = cooldown_time_;
             cooldown_overlay_.fillAmount = 1;
+            
+            if (toral_duration_ <= 0)
+            {
+                if (cooldown_overlay_)
+                {
+                    cooldown_overlay_.fillAmount = 0;
+                }
+                if (cooldown_text_)
+                {
+                    cooldown_text_.gameObject.SetActive(false);
+                }
+            }
+            else // 否则，开始冷却动画
+            {
+                if (cooldown_overlay_)
+                {
+                    cooldown_overlay_.fillAmount = 1;
+                }
+            }
         }
 
         private void Update()
         {
-            if (toral_duration_>0)
+            if (toral_duration_ > 0)
             {
-                cooldown_overlay_.fillAmount=toral_duration_/cooldown_time_;
-
-                if (toral_duration_>text_display_threshold_)
-                {
-                    cooldown_text_.gameObject.SetActive(true);
-                    cooldown_text_.text = toral_duration_.ToString("F1");
-                }
-                else
-                {
-                    cooldown_text_.gameObject.SetActive(false);
-                }
-                
                 toral_duration_ -= Time.deltaTime;
+            
+                // 确保不会变成负数
+                if (toral_duration_ < 0) toral_duration_ = 0;
+            
+                if (cooldown_overlay_)
+                {
+                    cooldown_overlay_.fillAmount = toral_duration_ / cooldown_time_;
+                }
+
+                if (cooldown_text_)
+                {
+                    if (toral_duration_ > text_display_threshold_)
+                    {
+                        cooldown_text_.gameObject.SetActive(true);
+                        cooldown_text_.text = toral_duration_.ToString("F1");
+                    }
+                    else
+                    {
+                        cooldown_text_.gameObject.SetActive(false);
+                    }
+                }
             }
         }
     }

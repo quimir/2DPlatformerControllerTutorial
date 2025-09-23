@@ -19,6 +19,12 @@ namespace Characters.Core.CoreComponent
 
         private bool is_dirty_ = false;
 
+        /// <summary>
+        /// Adds a new buff to the character or updates the stack count and duration of an existing buff.
+        /// If the buff is already present and has not reached its maximum stack, the stack count is increased.
+        /// The buff's duration is updated depending on the buff's update time behavior.
+        /// </summary>
+        /// <param name="buff_info">The buff information, including its instance ID, data, and duration, to be added or updated.</param>
         public void AddBuff(BuffInfo buff_info)
         {
             BuffInfo find_buff_info = FindBuffFormBuffInfoID(buff_info.InstanceId);
@@ -210,6 +216,13 @@ namespace Characters.Core.CoreComponent
             return false;
         }
 
+        /// <summary>
+        /// Determines whether a buff with the specified ID contains the provided tag.
+        /// Searches for the buff using its instance ID and checks if it has the desired tag in its associated data.
+        /// </summary>
+        /// <param name="buff_id">The unique identifier of the buff instance to be checked.</param>
+        /// <param name="buff_tag">The specific tag to look for within the buff's data.</param>
+        /// <returns>True if the buff with the given ID contains the specified tag; otherwise, false.</returns>
         public bool HasBuffWithTag(ulong buff_id, string buff_tag)
         {
             var buff_info = FindBuffFormBuffInfoID(buff_id);

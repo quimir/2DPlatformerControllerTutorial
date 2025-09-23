@@ -7,13 +7,11 @@ namespace Characters.Weapons.Components.ComponentData.AttackData
     [Serializable]
     public class AttackCameraShakeData:WeaponAttackBaseData
     {
-        [Header("启动震动")] [Tooltip("攻击开始时（Enter）的瞬间震动")]
+        [Header("启动震动")]
+        [Tooltip("是否启动的时候就进行震动")]
+        public bool EnableOnEnterShake = false;
+        [Tooltip("攻击开始时（Enter）的瞬间震动")]
         public CameraShake OnEnterShake;
-
-        [Header("命中震动")] 
-        [Tooltip("是否开启命中敌人的时候震动")]public bool EnableHitShake = false;
-        [Tooltip("攻击命中目标时的震动")]
-        public CameraShake OnHitShake;
         
         [Header("蓄力震动")]
         [Tooltip("是否启用蓄力过程中的持续震动")]

@@ -9,13 +9,19 @@ namespace Characters.CombatDummy
 {
     public class CombatDamageReceiver : CharacterHealthComponent
     {
+        [SerializeField] private GameObject alive_object_;
         private Animator alive_animator_;
 
         protected override void OnStart()
         {
             base.OnStart();
+
+            if (!alive_object_)
+            {
+                alive_object_ = transform.root.Find("Alive").gameObject;
+            }
             
-            alive_animator_ = transform.root.GetComponent<Animator>();
+            alive_animator_ = alive_object_.GetComponent<Animator>();
         }
 
         public override void ProcessEffect(EffectContext context)

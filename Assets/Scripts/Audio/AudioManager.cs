@@ -125,7 +125,7 @@ namespace Audio
 
             // 配置音频源
             ConfigureAudioSource(source, audioData, position);
-
+            
             // 设置运行时状态
             audioData.assignedSource = source;
             audioData.startTime = Time.time;
@@ -308,6 +308,11 @@ namespace Audio
             else
             {
                 source.spatialBlend = 0f; // 2D音频
+            }
+
+            if (source.outputAudioMixerGroup)
+            {
+                source.outputAudioMixerGroup = audioData.outputGroup;
             }
         }
 

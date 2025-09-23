@@ -10,12 +10,15 @@ namespace Characters.Core.CoreComponent
         private Color original_color_;
         private Coroutine blink_coroutine_;
 
+        [SerializeField] [Tooltip("闪缩的目标源，如果不指定默认为父类的Render")]
+        private Transform target_;
+
         // 可以作为一个可调参数，控制最暗时的透明度
         [SerializeField] [Range(0f, 1f)] private float min_alpha_ = 0.3f;
-        
+
         private void Start()
         {
-            render_ = transform.root.GetComponent<SpriteRenderer>();
+            render_ = target_ ? target_.GetComponent<Renderer>() : transform.root.GetComponent<SpriteRenderer>();
             if (render_ != null) original_color_ = render_.material.color;
         }
 

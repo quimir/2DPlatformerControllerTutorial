@@ -31,7 +31,7 @@ namespace Manager
         public GameObject CreateGameObjectInstance(GameObject effect_prefab, Vector2 position, Quaternion rotation,
             Transform parent = null)
         {
-            if (effect_prefab == null)
+            if (!effect_prefab)
             {
                 Debug.LogError("SpawnEffect called with a null prefab.");
                 return null;
@@ -55,8 +55,15 @@ namespace Manager
                 // 池中没有，创建一个新的
                 effect_instance = Instantiate(effect_prefab);
 
+                if (effect_instance.TryGetComponent<PooledEffect>(out var pooled_effect))
+                {
+                    pooled_effect.Setup(effect_prefab);
+                }
+                else
+                {
+                    pooled_effect = effect_instance.AddComponent<PooledEffect>();
+                }
                 // 关键：为新创建的实例添加回收组件
-                var pooled_effect = effect_instance.AddComponent<PooledEffect>();
                 pooled_effect.Setup(effect_prefab); // 告诉它自己的原始Prefab是什么
             }
 
@@ -79,7 +86,7 @@ namespace Manager
         /// <param name="effect_instance">The GameObject instance to return to the pool.</param>
         public void ReturnGameObjectInstance(GameObject effect_prefab, GameObject effect_instance)
         {
-            if (effect_prefab == null || effect_instance == null) return;
+            if (!effect_prefab || !effect_instance) return;
 
             if (effect_pool_.TryGetValue(effect_prefab, out var queue))
             {

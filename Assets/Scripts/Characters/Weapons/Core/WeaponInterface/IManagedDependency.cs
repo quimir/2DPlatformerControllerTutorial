@@ -1,6 +1,4 @@
-using UnityEngine;
-
-namespace Characters.Weapons.Core
+namespace Characters.Weapons.Core.WeaponInterface
 {
     /// <summary>
     /// 标记一个WeaponComponentData，表示它可以被编辑器自动添加或移除，

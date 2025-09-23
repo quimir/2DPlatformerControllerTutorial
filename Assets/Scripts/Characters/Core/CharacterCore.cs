@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Characters.Core.CoreComponent;
+using Characters.Weapons.Core;
+using Characters.Weapons.Data.WeaponEventPipeline;
 using UnityEngine;
 
 namespace Characters.Core
@@ -18,6 +20,23 @@ namespace Characters.Core
     /// </remarks>
     public class CharacterCore : MonoBehaviour
     {
+        public CharacterCombatState CurrentCombatState { get; set; } = CharacterCombatState.Normal;
+
+        #region 战斗管道
+
+        /// <summary>
+        /// Represents an event pipeline for handling incoming hit events on a character.
+        /// </summary>
+        /// <remarks>
+        /// This event pipeline allows subscribing and unsubscribing to custom logic for processing hit interactions,
+        /// which may include but is not limited to damage mitigation, status effects, or blocking behaviors.
+        /// It is utilized by components such as shields or other defensive mechanisms to enforce specific rules
+        /// when the character is targeted by an attack.
+        /// </remarks>
+        public readonly EventPipelineRef<HitResult> OnIncomingHit = new();
+
+        #endregion
+        
         private readonly Dictionary<Type, CharacterComponent> componentMap = new();
 
         private readonly Dictionary<Type, List<CharacterComponent>> componentLists = new();
@@ -27,6 +46,26 @@ namespace Characters.Core
         private void Awake()
         {
             RootGameObject = transform.root.gameObject;
+        }
+
+        /// <summary>
+        /// Processes an attack interaction by invoking the target's OnIncomingHit event and finalizing the hit
+        /// with the source weapon if present. Logs an error if the SourceWeapon reference is missing in the HitResult.
+        /// </summary>
+        /// <param name="hit_result">A reference to the HitResult object containing information about the attack.
+        /// Must include a valid SourceWeapon for proper processing. The target's OnIncomingHit event will be invoked.</param>
+        public void ProcessAttackInteraction(ref HitResult hit_result)
+        {
+            hit_result.Target?.OnIncomingHit?.Invoke(ref hit_result);
+
+            if (hit_result.SourceWeapon)
+            {
+                hit_result.SourceWeapon.FinalizeHit(hit_result);
+            }
+            else
+            {
+                Debug.LogError("HitResult is missing a SourceWeapon reference!");
+            }
         }
 
         #region 注册 / 访问 API

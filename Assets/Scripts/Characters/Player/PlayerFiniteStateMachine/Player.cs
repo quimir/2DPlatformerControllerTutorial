@@ -120,7 +120,7 @@ namespace Characters.Player.PlayerFiniteStateMachine
             StateMachine.Initialize(CharacterIdleState);
         }
 
-        private void OnOnDeath()
+        private void OnOnDeath(EffectContext obj)
         {
             StateMachine.DisableUpdate = true;
         }

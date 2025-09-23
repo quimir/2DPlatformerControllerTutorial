@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace Audio.Data
 {
@@ -59,12 +61,12 @@ namespace Audio.Data
         public float volume = 1f;
 
         /// <summary>
-        /// Represents the playback priority for the audio clip.
-        /// This value ranges from 0 (the highest priority) to 256 (the lowest priority).
-        /// Priority determines the likelihood of this audio being stopped when system resources limit
-        /// the number of simultaneous audio sources that can play.
+        /// Represents the priority of the audio clip.
+        /// Determines the order in which audio clips are initialized and managed.
+        /// Audio clips with higher values are prioritized during initialization
+        /// and are less likely to be discarded when resources are constrained.
         /// </summary>
-        [Tooltip("音效的优先级")] [Range(0, 256)] public int priority = 128;
+        [Tooltip("音效的优先级，这个权重越大越开始被初始化同时也越不会被淘汰")] [Range(0, 256)] public int priority = 128;
 
         /// <summary>
         /// Determines if the audio clip should automatically start playing
@@ -95,6 +97,10 @@ namespace Audio.Data
 
         [Range(0f, 1f)] public float spatialBlend = 0f;
         public float maxDistance = 500f;
+        
+        [Header("混音器设置")]
+        [Tooltip("将此音效输出到指定的混音器组")]
+        public AudioMixerGroup outputGroup;
 
         // 运行时状态（不序列化）
         [NonSerialized] public AudioSource assignedSource;

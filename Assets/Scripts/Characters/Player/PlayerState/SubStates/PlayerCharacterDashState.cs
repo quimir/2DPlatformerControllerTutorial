@@ -4,6 +4,7 @@ using Characters.Core.CoreComponent;
 using Characters.Player.PlayerFiniteStateMachine;
 using Characters.Player.PlayerState.SupperStates;
 using ExTools;
+using Manager;
 using ScriptableObjects.PlayerData;
 using UnityEngine;
 

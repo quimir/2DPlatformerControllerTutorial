@@ -4,7 +4,9 @@ using Characters.Core;
 using Characters.Core.CoreComponent;
 using Characters.Player;
 using Characters.Weapons.Components.ComponentData;
+using Characters.Weapons.Core;
 using Characters.Weapons.ProjectileWeapon;
+using Characters.Weapons.ProjectileWeapon.Data;
 using ExTools;
 using Manager;
 using UnityEngine;
@@ -14,37 +16,31 @@ namespace Characters.Weapons.Components
 {
     public class ProjectileWeaponComponent : WeaponComponent<ProjectileWeaponData>
     {
-        // 这个字段现在只作为组件内部状态的缓存，真实数据源是AmmoManager
         private int current_ammo_;
-    
-        // --- 不需要修改的字段 ---
+        
         private WeaponChargeComponent charge_component_;
-        public event Action<CharacterCore> OnProjectileHit;
         public event Action<int, int> OnAmmoChanged; // UI 订阅这个
         public event Action OnEmptyFireAttempt;
-    
-        // --- 引用数据中心 ---
-        [SerializeField]private PlayerAmmoManager ammoManager;
-        private AmmoType_SO myAmmoType; // 缓存自己的弹药类型
         
+        [SerializeField] private PlayerAmmoManager ammoManager;
+        private AmmoType_SO myAmmoType; // 缓存自己的弹药类型
+
         private bool isFiringBurst = false;
 
         protected override void Awake()
         {
             base.Awake();
-            ammoManager=transform.root.GetComponent<PlayerAmmoManager>();
+            ammoManager = transform.root.GetComponent<PlayerAmmoManager>();
         }
 
-        protected override void Start()
+        protected override void HandleWeaponGenerated(WeaponBase obj)
         {
-            base.Start();
-            current_ammo_ = weapon_data_.BaseData.AmmoCount;
-            myAmmoType = weapon_data_.BaseData.AmmoTypeData;
+            if (obj != weapon_) return;
 
             if (weapon_data_.BaseData.EnableCharging)
             {
                 charge_component_ = weapon_manager_.GetWeaponComponent<WeaponChargeComponent>();
-                if (charge_component_ == null)
+                if (!charge_component_)
                 {
                     // 添加一个健壮性检查，以防万一
                     Debug.LogError(
@@ -58,14 +54,22 @@ namespace Characters.Weapons.Components
             if (weapon_.UIData)
             {
                 weapon_.UIData.OnOpenAmmDisplay?.Invoke();
+                OnAmmoChanged -= HandleAmmoChanged;
                 OnAmmoChanged += HandleAmmoChanged;
+                OnEmptyFireAttempt -= HandleAmmoEmpty;
                 OnEmptyFireAttempt += HandleAmmoEmpty;
             }
 
+            current_ammo_ = weapon_data_.BaseData.AmmoCount;
+            myAmmoType = weapon_data_.BaseData.AmmoTypeData;
+
+            if (ammoManager)
+            {
+                ammoManager.RegisterAmmo(myAmmoType, weapon_data_.BaseData.AmmoCount);
+                ammoManager.OnAmmoChanged += HandleAmmoManagerUpdate;
+            }
+
             OnAmmoChanged?.Invoke(current_ammo_, weapon_data_.BaseData.AmmoCount);
-            
-            ammoManager.RegisterAmmo(myAmmoType,weapon_data_.BaseData.AmmoCount);
-            ammoManager.OnAmmoChanged += HandleAmmoManagerUpdate;
         }
 
         private void HandleAmmoEmpty()
@@ -78,7 +82,7 @@ namespace Characters.Weapons.Components
         {
             weapon_.UIData.OnAmmoChange.Invoke(arg1, arg2);
         }
-        
+
         protected override void OnDisable()
         {
             base.OnDisable();
@@ -90,12 +94,9 @@ namespace Characters.Weapons.Components
                 OnEmptyFireAttempt -= HandleAmmoEmpty;
                 OnAmmoChanged -= HandleAmmoChanged;
             }
-            
-            if (ammoManager != null)
-            {
-                ammoManager.OnAmmoChanged -= HandleAmmoManagerUpdate;
-            }
-            
+
+            if (ammoManager != null) ammoManager.OnAmmoChanged -= HandleAmmoManagerUpdate;
+
             StopAllCoroutines();
             isFiringBurst = false;
         }
@@ -109,19 +110,16 @@ namespace Characters.Weapons.Components
 
         private void TriggerFire()
         {
-            // 如果是无限弹药，直接走连发逻辑
+            var chainFireCount = weapon_data_.BaseData.CanChainFire ? weapon_data_.BaseData.ChainFireCount : 1;
             if (weapon_data_.BaseData.AmmoCount == -1)
             {
-                StartCoroutine(FireBurstCoroutine(weapon_data_.BaseData.ChainFireCount));
+                StartCoroutine(FireBurstCoroutine(chainFireCount));
                 return;
             }
 
-            // --- 有限弹药的决策逻辑 ---
-
             // 1. 获取武器配置和当前弹药数
             var ammoType = myAmmoType;
-            var chainFireCount = weapon_data_.BaseData.CanChainFire ? weapon_data_.BaseData.ChainFireCount : 1;
-            int currentAmmo = ammoManager.GetCurrentAmmo(ammoType);
+            var currentAmmo = ammoManager.GetCurrentAmmo(ammoType);
 
             // 2. 如果连1发弹药都没有，则直接触发失败事件
             if (currentAmmo <= 0)
@@ -132,7 +130,7 @@ namespace Characters.Weapons.Components
 
             // 3. 决策要发射多少发子弹 (倾泻剩余弹药模式)
             //    取“设定的连发数”和“当前拥有的弹药数”中的较小值
-            int shotsToFire = Mathf.Min(chainFireCount, currentAmmo);
+            var shotsToFire = Mathf.Min(chainFireCount, currentAmmo);
 
             // 4. 向管理器请求消耗相应数量的弹药
             if (ammoManager.UseAmmo(ammoType, shotsToFire))
@@ -151,13 +149,10 @@ namespace Characters.Weapons.Components
 
         private IEnumerator FireBurstCoroutine(int shotCount)
         {
-            if (isFiringBurst)
-            {
-                yield break;
-            }
+            if (isFiringBurst) yield break;
 
             isFiringBurst = true;
-            
+
             var bonus_speed = 0f;
             if (weapon_data_.BaseData.EnableCharging && charge_component_)
             {
@@ -165,20 +160,17 @@ namespace Characters.Weapons.Components
                 bonus_speed = Mathf.Min(charge_time * weapon_data_.BaseData.ChargeSpeedBonusPerSecond,
                     weapon_data_.BaseData.MaxChargeSpeedBonus);
             }
-            
+
             var fire_point = transform.root;
             var delay = new WaitForSeconds(weapon_data_.BaseData.ChainFireDelay);
 
-            for (int i = 0; i < shotCount; i++)
+            for (var i = 0; i < shotCount; i++)
             {
                 // 调用我们单一职责的创建方法
                 CreateProjectile(bonus_speed, fire_point);
 
                 // 如果不是最后一发，则等待一小段时间
-                if (i < shotCount - 1)
-                {
-                    yield return delay;
-                }
+                if (i < shotCount - 1) yield return delay;
             }
 
             // 连发结束后，解锁状态
@@ -213,11 +205,25 @@ namespace Characters.Weapons.Components
         private void CreateProjectile(float bonus_speed, Transform fire_point)
         {
             var final_rotation = ScatteringQuaternion(fire_point);
+            
+            Vector3 spawnPosition = fire_point.position;
+            // 检查飞行物数据是否为炸弹数据，如果是，则应用其专属的发射偏移
+            if (weapon_data_.BaseData.ProjectileData is BombData_SO bombData)
+            {
+                // 偏移量会根据角色朝向自动镜像
+                float facingDirection = character_core_.GetCharacterComponent<CharacterMovement>().FacingDirection;
+                spawnPosition += new Vector3(bombData.LaunchOffset.x * facingDirection, bombData.LaunchOffset.y, 0);
+            }
+            else
+            {
+                // 保持原有逻辑，用于箭、子弹等
+                spawnPosition += new Vector3(1 * character_core_.GetCharacterComponent<CharacterMovement>().FacingDirection, 0, 0);
+            }
+            
             // 给予一点点偏移量防止误伤自己
             var projectile_instance =
                 GameObjectInstanceManager.Instance.CreateGameObjectInstance(weapon_data_.BaseData.ProjectilePrefab,
-                    fire_point.position +
-                    new Vector3(1 * character_core_.GetCharacterComponent<CharacterMovement>().FacingDirection, 0, 0),
+                    spawnPosition, // 使用我们计算好的新位置
                     final_rotation);
 
             if (!projectile_instance)
@@ -226,27 +232,23 @@ namespace Characters.Weapons.Components
                 return;
             }
 
-            if (projectile_instance.TryGetComponent<Projectile>(out var projectile_script))
+            if (projectile_instance.TryGetComponent<IProjectile>(out var projectile_script))
             {
-                Action<Collider2D> hit_handler = null;
-
-                hit_handler = (target_collider) =>
+                if (projectile_script is BombProjectile bomb)
                 {
-                    if (target_collider.TryGetComponent<CharacterHitbox>(out var hitbox))
-                        OnProjectileHit?.Invoke(hitbox.CharacterCore);
-                };
+                    bomb.OnRearmed += HandleBomRearmed;
 
-                projectile_script.OnAttackObject += hit_handler;
-                Action<Projectile> deactivate_handler = null;
-                deactivate_handler = (proj) =>
-                {
-                    proj.OnAttackObject -= hit_handler;
-                    proj.OnDeactivated -= deactivate_handler;
-                };
-
-                projectile_script.OnDeactivated += deactivate_handler;
-                projectile_script.Launch(weapon_data_.BaseData, character_core_.RootGameObject.gameObject,
-                    weapon_data_.BaseData.AmmoTypeData, bonus_speed,
+                    var projectile_base = (Projectile)projectile_script;
+                    projectile_base.OnDeactivated += (proj) =>
+                    {
+                        if (proj is BombProjectile target_bomb)
+                        {
+                            target_bomb.OnRearmed -= HandleBomRearmed;
+                        }
+                    };
+                }
+                projectile_script.Launch(weapon_data_.BaseData, weapon_,
+                    weapon_data_.BaseData.AmmoTypeData, weapon_data_.BaseData.EffectPayload, bonus_speed,
                     character_core_.GetCharacterComponent<CharacterMovement>().FacingDirection,
                     weapon_data_.BaseData.ProjectilePrefab);
             }
@@ -257,6 +259,14 @@ namespace Characters.Weapons.Components
                 GameObjectInstanceManager.Instance.ReturnGameObjectInstance(weapon_data_.BaseData.ProjectilePrefab,
                     projectile_instance);
                 return;
+            }
+        }
+
+        private void HandleBomRearmed(AmmoType_SO obj)
+        {
+            if (ammoManager && myAmmoType==obj)
+            {
+                ammoManager.AddAmmo(obj,1);
             }
         }
     }

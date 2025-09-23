@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Characters.Particle;
 using Characters.Weapons.Data;
 using DG.Tweening;
 using ExTools;
@@ -267,11 +268,16 @@ namespace UI.PlayerWeapon
             downwardArrow.SetActive(true);
 
             Vector3 arrowPos = new Vector3(
-                initialNewCardCenter.x,
+                initialLeftCardCenter.x,
                 (initialNewCardCenter.y + initialLeftCardCenter.y) / 2f,
                 initialNewCardCenter.z
             );
             downwardArrow.transform.position = arrowPos;
+            downwardArrow.transform.localScale = Vector3.one * 0.5f;
+            downwardArrow.GetComponent<CanvasGroup>().alpha = 0;
+
+            downwardArrow.transform.DOScale(1f, 0.2f).SetEase(Ease.OutBack).SetUpdate(true);
+            downwardArrow.GetComponent<CanvasGroup>().DOFade(1f, 0.2f).SetUpdate(true);
 
             EventSystem.current.SetSelectedGameObject(leftArrowButton.gameObject);
         }
@@ -286,7 +292,7 @@ namespace UI.PlayerWeapon
             downwardArrow.SetActive(true);
 
             Vector3 arrowPos = new Vector3(
-                initialNewCardCenter.x,
+                initialRightCardCenter.x,
                 (initialNewCardCenter.y + initialRightCardCenter.y) / 2f,
                 initialNewCardCenter.z
             );
@@ -337,10 +343,22 @@ namespace UI.PlayerWeapon
             yield return new WaitForSecondsRealtime(swapAnimDuration);
 
             // 4. 执行逻辑交换
-            var dropPosition = PlayerWeaponManager.Instance.transform.position;
             var oldWeaponData = PlayerWeaponManager.Instance.EquipWeapon(pendingWeaponData, slotIndex);
-            if (oldWeaponData) PlayerWeaponManager.Instance.DropWeapon(oldWeaponData, dropPosition);
-            if (sourcePickupObject) Destroy(sourcePickupObject);
+            if (oldWeaponData) PlayerWeaponManager.Instance.DropWeapon(oldWeaponData);
+            if (sourcePickupObject)
+            {
+                var pooled_effect = sourcePickupObject.GetComponent<PooledEffect>();
+                if (pooled_effect && pooled_effect.OriginPrefab)
+                {
+                    GameObjectInstanceManager.Instance.ReturnGameObjectInstance(pooled_effect.OriginPrefab,sourcePickupObject);
+                }
+                else
+                {
+                    // 如果由于某种原因它不是一个池化对象（作为备用方案），则直接销毁
+                    Debug.LogWarning($"The object '{sourcePickupObject.name}' is not a pooled object. Destroying it directly.");
+                    Destroy(sourcePickupObject);
+                }
+            }
 
             OnWeaponSwapped?.Invoke(slotIndex, pendingWeaponData);
             yield return new WaitForSecondsRealtime(0.3f);

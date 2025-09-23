@@ -66,7 +66,7 @@ namespace Characters.Weapons.Components.ComponentData
         /// 返回一个包含所有校验结果的列表。如果列表为null或空，则表示配置有效。
         /// </summary>
         /// <returns>一个 ValidationResult 列表</returns>
-        public virtual List<ValidationResult> Validate()
+        public virtual List<ValidationResult> OnValidate()
         {
             // 默认实现，总是有效的
             return null;

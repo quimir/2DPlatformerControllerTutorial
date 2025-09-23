@@ -9,7 +9,7 @@ namespace Characters.Buff.EffectData
         public bool IsCrit;
 
         public DamageEffectContext(CharacterCore source, CharacterCore target, float damage, float critChance,bool is_critical,EffectSourceType sourceType = EffectSourceType.kDirectHit) 
-            : base(source, target)
+            : base(source, target,sourceType)
         {
             DamageAmount = damage;
             CritChance = critChance;

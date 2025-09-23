@@ -63,43 +63,15 @@ MonoBehaviour:
         detection_mask_:
           serializedVersion: 2
           m_Bits: 512
+        MeleeEffectPayload: {fileID: 11400000, guid: d8eff3c808bbc5a4184e6563ccc4616d, type: 2}
     - rid: 6594947873737539735
       type: {class: WeaponDamageData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
       data:
         name_: WeaponDamageData
-        base_data_:
-        - name_: 
-          DebugMode: 0
-          description_: 
-          DamageEffect: {fileID: 0}
-          amount_: 5
-          endurance_decline_: 0
-          cooldown_: 0
-        - name_: 
-          DebugMode: 0
-          description_: 
-          DamageEffect: {fileID: 0}
-          amount_: 10
-          endurance_decline_: 0
-          cooldown_: 0
-        - name_: 
-          DebugMode: 0
-          description_: 
-          DamageEffect: {fileID: 0}
-          amount_: 15
-          endurance_decline_: 0
-          cooldown_: 0
-        critical_chance_: 0.2
-        critical_multiplier_: 1.2
-        EffectSourceType: 1
     - rid: 6594947988954808399
       type: {class: ComponentDataApplyBuffs, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
       data:
         name_: ComponentDataApplyBuffs
-        BuffsToApply:
-        - {fileID: 11400000, guid: e9f5bcc112b438d4093e73289ed5bc3c, type: 2}
-        - {fileID: 11400000, guid: e9f5bcc112b438d4093e73289ed5bc3c, type: 2}
-        - {fileID: 11400000, guid: e9f5bcc112b438d4093e73289ed5bc3c, type: 2}
     - rid: 6594948054291054687
       type: {class: WeaponAudioData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
       data:
@@ -123,6 +95,7 @@ MonoBehaviour:
             is3D: 0
             spatialBlend: 0
             maxDistance: 500
+            outputGroup: {fileID: 0}
           EnableChargeAudio: 0
           ChargeAudio:
             OnChargeStart:
@@ -139,6 +112,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeLoop:
               id_: 82f84d15-2927-46ae-9051-e3eb0582d654
               audioName: 
@@ -153,6 +127,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeFinish:
               id_: 87ad75dc-b917-4f52-86b7-a1fed6b8f05e
               audioName: 
@@ -167,50 +142,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
-          EnableHitAudio: 0
-          HitAudioTrigger: 0
-          HitAudio:
-            id_: 02f11ed6-eda2-42aa-b30e-cf0b29e0a83a
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          CriticalHitAudio:
-            id_: a9ec5023-4638-4090-9f92-df5612ae48b9
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          HitInvincibleAudio:
-            id_: 57a0c6ca-f402-405a-b75a-0a5fcfe89c32
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
+              outputGroup: {fileID: 0}
         - name_: 
           DebugMode: 0
           description_: 
@@ -229,6 +161,7 @@ MonoBehaviour:
             is3D: 0
             spatialBlend: 0
             maxDistance: 500
+            outputGroup: {fileID: 0}
           EnableChargeAudio: 0
           ChargeAudio:
             OnChargeStart:
@@ -245,6 +178,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeLoop:
               id_: 6a4bf0fb-fe7f-4f14-bc30-17f12d1bf940
               audioName: 
@@ -259,6 +193,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeFinish:
               id_: b947987a-cdf1-4c34-ba3e-2dec5ee7ab3f
               audioName: 
@@ -273,50 +208,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
-          EnableHitAudio: 1
-          HitAudioTrigger: 1
-          HitAudio:
-            id_: 577b7780-b214-464e-8280-0f26cdf3a7e1
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          CriticalHitAudio:
-            id_: af4aea00-4809-439f-b61a-4f45e6417f6e
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          HitInvincibleAudio:
-            id_: 36ee74cd-d9a6-480b-b586-27e6fadd251c
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
+              outputGroup: {fileID: 0}
         - name_: 
           DebugMode: 0
           description_: 
@@ -335,6 +227,7 @@ MonoBehaviour:
             is3D: 0
             spatialBlend: 0
             maxDistance: 500
+            outputGroup: {fileID: 0}
           EnableChargeAudio: 0
           ChargeAudio:
             OnChargeStart:
@@ -351,6 +244,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeLoop:
               id_: 2d970f89-67b8-4961-b405-37ad6ab5a65c
               audioName: 
@@ -365,6 +259,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
+              outputGroup: {fileID: 0}
             OnChargeFinish:
               id_: 79c0ce57-9b87-48cc-92ab-7b91ec08bffd
               audioName: 
@@ -379,50 +274,7 @@ MonoBehaviour:
               is3D: 0
               spatialBlend: 0
               maxDistance: 500
-          EnableHitAudio: 1
-          HitAudioTrigger: 1
-          HitAudio:
-            id_: a6d80d2c-f0e5-44f5-87a9-2f2624678757
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          CriticalHitAudio:
-            id_: 5dd7741f-7a5e-4676-8a7d-728ccedd9249
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 0}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
-          HitInvincibleAudio:
-            id_: dcdffaea-7015-4269-a750-8639a7aea9bd
-            audioName: 
-            audioDescription: 
-            clip: {fileID: 8300000, guid: d4ad9a9da3a184d46bb70e6ac7ab745a, type: 3}
-            type: 0
-            volume: 1
-            priority: 128
-            playOnAwake: 0
-            loop: 0
-            pitch: 1
-            is3D: 0
-            spatialBlend: 0
-            maxDistance: 500
+              outputGroup: {fileID: 0}
         player_audio_event_: {fileID: 11400000, guid: b75a5f31c03aca44ab90b5b4cdf47a3d, type: 2}
     - rid: 6594948096858521742
       type: {class: WeaponAttackCameraShakeData, ns: Characters.Weapons.Components.ComponentData, asm: Assembly-CSharp}
@@ -432,14 +284,45 @@ MonoBehaviour:
         - name_: 
           DebugMode: 0
           description_: 
+          EnableOnEnterShake: 1
           OnEnterShake:
             Shape: 4
             Duration: 0.1
             Velocity: {x: 0.2, y: 0.2, z: 0}
-          EnableHitShake: 1
-          OnHitShake:
-            Shape: 4
-            Duration: 0.1
+          EnableChargeShake: 0
+          ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
+          ChargeIntensityCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          ChargeShakeInterval: 0.1
+        - name_: 
+          DebugMode: 0
+          description_: 
+          EnableOnEnterShake: 1
+          OnEnterShake:
+            Shape: 0
+            Duration: 0
             Velocity: {x: 0, y: 0, z: 0}
           EnableChargeShake: 0
           ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
@@ -471,51 +354,8 @@ MonoBehaviour:
         - name_: 
           DebugMode: 0
           description_: 
+          EnableOnEnterShake: 1
           OnEnterShake:
-            Shape: 0
-            Duration: 0
-            Velocity: {x: 0, y: 0, z: 0}
-          EnableHitShake: 0
-          OnHitShake:
-            Shape: 0
-            Duration: 0
-            Velocity: {x: 0, y: 0, z: 0}
-          EnableChargeShake: 0
-          ChargeBaseVelocity: {x: 0.1, y: 0.1, z: 0.1}
-          ChargeIntensityCurve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 1
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 1
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          ChargeShakeInterval: 0.1
-        - name_: 
-          DebugMode: 0
-          description_: 
-          OnEnterShake:
-            Shape: 0
-            Duration: 0
-            Velocity: {x: 0, y: 0, z: 0}
-          EnableHitShake: 0
-          OnHitShake:
             Shape: 0
             Duration: 0
             Velocity: {x: 0, y: 0, z: 0}

@@ -1,8 +1,6 @@
-using System;
 using System.Linq;
-using Characters.Core;
-using Characters.Weapons.Components.Attack;
 using Characters.Weapons.Components.ComponentData;
+using Characters.Weapons.Core;
 using Scenes.Camera;
 using UnityEngine;
 
@@ -18,20 +16,34 @@ namespace Characters.Weapons.Components
         protected override void Start()
         {
             base.Start();
+            weapon_.OnHitReceived.Subscribe(HandleHit);
+        }
 
+        private bool HandleHit(HitResult obj)
+        {
+            if (!obj.Payload.EnableHitShake)
+            {
+                return true;
+            }
+            
+            var shake_data = obj.Payload.damage_contexts[obj.AttackDataIndex].OnHitShake;
+            weapon_data_.cameraShakeEventSo.ShakeEvent.Invoke(shake_data);
+
+            return true;
+        }
+
+        protected override void HandleWeaponGenerated(WeaponBase obj)
+        {
+            if (obj!=weapon_)
+            {
+                return;
+            }
+            
             SubscribeToEvents();
         }
 
         private void SubscribeToEvents()
         {
-            if (weapon_data_.BaseData.Any(n => n.EnableHitShake))
-            {
-                if (weapon_manager_.TryGetWeaponComponent<WeaponActionHitBox>(out var hit_box))
-                {
-                    hit_box.OnDetectedCharacter += HandleHit;
-                }
-            }
-
             if (weapon_data_.BaseData.Any(n => n.EnableChargeShake))
             {
                 charge_component_ = weapon_manager_.GetWeaponComponent<WeaponChargeComponent>();
@@ -66,15 +78,19 @@ namespace Characters.Weapons.Components
                 var camera_shake = new CameraShake(shake_config.OnEnterShake.Shape, shake_config.ChargeShakeInterval,
                     current_velocity);
 
-                weapon_data_.camera_shake_event_.ShakeEvent.Invoke(camera_shake);
+                weapon_data_.cameraShakeEventSo.ShakeEvent.Invoke(camera_shake);
             }
         }
 
         protected override void HandleEnter()
         {
             base.HandleEnter();
+            if (!weapon_data_.BaseData[weapon_.CurrentAttackCounter].EnableOnEnterShake)
+            {
+                return;
+            }
             var shake_data = weapon_data_.BaseData[weapon_.CurrentAttackCounter].OnEnterShake;
-            weapon_data_.camera_shake_event_.ShakeEvent.Invoke(shake_data);
+            weapon_data_.cameraShakeEventSo.ShakeEvent.Invoke(shake_data);
         }
 
         private void HandleChargeFinish()
@@ -87,30 +103,13 @@ namespace Characters.Weapons.Components
             is_charging_ = true;
         }
 
-        private void HandleHit(CharacterCore obj)
-        {
-            if (!weapon_data_.BaseData.Any(weapon=>weapon.EnableHitShake))
-            {
-                return;
-            }
-            
-            var shake_data = weapon_data_.BaseData[weapon_.CurrentAttackCounter].OnHitShake;
-            weapon_data_.camera_shake_event_.ShakeEvent.Invoke(shake_data);
-        }
-
         protected override void OnDisable()
         {
             base.OnDisable();
+            
+            weapon_.OnHitReceived.Unsubscribe(HandleHit);
 
-            if (weapon_data_.BaseData.Any(n => n.EnableHitShake))
-            {
-                if (weapon_manager_.TryGetWeaponComponent<WeaponActionHitBox>(out var hit_box))
-                {
-                    hit_box.OnDetectedCharacter -= HandleHit;
-                }
-            }
-
-            if (weapon_data_.BaseData.Any(n => n.EnableChargeShake))
+            if (weapon_data_.BaseData.Any(n => n.EnableChargeShake)&&charge_component_)
             {
                 charge_component_.OnHoldStart -= HandleChargeStart;
                 charge_component_.OnHoldFinish -= HandleChargeFinish;

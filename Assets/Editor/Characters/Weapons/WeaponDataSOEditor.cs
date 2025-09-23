@@ -5,6 +5,7 @@ using System.Reflection;
 using Characters.Weapons.Components.ComponentData;
 using Characters.Weapons.Components.ComponentData.EditorData;
 using Characters.Weapons.Core;
+using Characters.Weapons.Core.WeaponInterface;
 using Characters.Weapons.Data;
 using UnityEditor;
 using UnityEditor.IMGUI.Controls;
@@ -257,7 +258,7 @@ namespace Editor.Characters.Weapons
             {
                 var dataInstance = data_so_.ComponentData[i];
 
-                var results = dataInstance?.Validate();
+                var results = dataInstance?.OnValidate();
                 if (results is { Count: > 0 })
                     foreach (var result in results)
                         validation_issues_.Add((i, result));
@@ -321,7 +322,7 @@ namespace Editor.Characters.Weapons
 
         private void SyncDependencies()
         {
-            if (data_so_.ComponentData.Count<1)
+            if (data_so_.ComponentData==null || data_so_.ComponentData.Count == 0)
             {
                 return;
             }

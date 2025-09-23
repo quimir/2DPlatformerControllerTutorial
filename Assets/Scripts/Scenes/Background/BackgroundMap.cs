@@ -1,7 +1,6 @@
-using System;
 using UnityEngine;
 
-namespace Scenes
+namespace Scenes.Background
 {
     public class BackgroundMap : MonoBehaviour
     {

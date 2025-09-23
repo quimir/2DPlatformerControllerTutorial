@@ -4,7 +4,7 @@ using UnityEngine.Events;
 namespace Scenes.Camera.Data
 {
     [CreateAssetMenu(fileName = "CameraShakeEvent", menuName = "Camera/CameraShakeEvent", order = 0)]
-    public class CameraShakeEvent : ScriptableObject
+    public class CameraShakeEvent_SO : ScriptableObject
     {
         public UnityEvent<CameraShake> ShakeEvent;
 

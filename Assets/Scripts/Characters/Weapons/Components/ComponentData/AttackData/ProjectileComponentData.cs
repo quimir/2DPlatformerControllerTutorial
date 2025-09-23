@@ -3,6 +3,7 @@ using Audio.Data;
 using Characters.Weapons.Components.ComponentData.ComponentBaseData;
 using Characters.Weapons.Data;
 using Characters.Weapons.ProjectileWeapon;
+using Characters.Weapons.ProjectileWeapon.Data;
 using UnityEngine;
 
 namespace Characters.Weapons.Components.ComponentData.AttackData
@@ -13,9 +14,11 @@ namespace Characters.Weapons.Components.ComponentData.AttackData
         [Header("核心设置")] [Tooltip("要生成的飞行物预制件。该预制件上必须挂载 Projectile 脚本和配置好的 ProjectileData")]
         public GameObject ProjectilePrefab;
 
-        [Tooltip("飞行物数据")] public ProjectileData_SO ProjectileData;
+        [Tooltip("飞行物数据")] public BaseProjectileData_SO ProjectileData;
 
         [Tooltip("飞行物数据源")] public AmmoType_SO AmmoTypeData;
+        
+        [Tooltip("飞行物攻击源数据")] public EffectPayload_SO EffectPayload;
         
         [Header("基础设定")]
         [Tooltip("由武器提供的基础飞行速度")] public float InitialSpeed = 20f;
@@ -46,6 +49,5 @@ namespace Characters.Weapons.Components.ComponentData.AttackData
         [Tooltip("发射后，飞行物变得可被回收前的延迟时间")] public float PickupDelay = 0.5f;
 
         [Tooltip("可被回收的飞行物所在的物理层")] public LayerMask PickupLayer;
-        [Tooltip("回收音效")] public AudioClipData ReloadSound;
     }
 }

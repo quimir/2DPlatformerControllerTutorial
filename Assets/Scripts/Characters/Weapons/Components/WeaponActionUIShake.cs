@@ -1,5 +1,6 @@
 using System;
 using Characters.Weapons.Components.ComponentData;
+using Characters.Weapons.Core;
 using UnityEngine;
 
 namespace Characters.Weapons.Components
@@ -9,9 +10,13 @@ namespace Characters.Weapons.Components
         private WeaponChargeComponent charge_component_;
         private bool is_charging_ = false;
 
-        protected override void Start()
+        protected override void HandleWeaponGenerated(WeaponBase obj)
         {
-            base.Start();
+            if (obj!=weapon_)
+            {
+                return;
+            }
+            
             if (weapon_data_.IsVibration)
             {
                 charge_component_ = weapon_manager_.GetWeaponComponent<WeaponChargeComponent>();
@@ -59,7 +64,7 @@ namespace Characters.Weapons.Components
         protected override void OnDisable()
         {
             base.OnDisable();
-            if (weapon_data_.IsVibration)
+            if (weapon_data_.IsVibration&&charge_component_)
             {
                 charge_component_.OnHoldStart -= HoldStart;
                 charge_component_.OnHoldFinish -= HoldFinish;

@@ -15,8 +15,11 @@ namespace Characters.Player
 
         public void RegisterAmmo(ScriptableObject ammoType, int amount)
         {
-            ammoPouch[ammoType] = amount;
-            
+            if (!ammoPouch.TryAdd(ammoType, amount))
+            {
+                return;
+            }
+
             OnAmmoChanged?.Invoke(ammoType, ammoPouch[ammoType]);
         }
 

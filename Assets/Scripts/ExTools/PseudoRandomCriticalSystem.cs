@@ -1,4 +1,6 @@
 using System;
+using UnityEngine;
+using Random = System.Random;
 
 namespace ExTools
 {
@@ -13,15 +15,35 @@ namespace ExTools
         private double C;
         
         public double NextCritChance => Math.Min(1.0, C * attack_count_);
-
+        
+        private bool is_initialized_ = false;
+        
         public PseudoRandomCriticalSystem(double p)
         {
+            if (p <=0)
+            {
+                Debug.LogWarning("警告！暴击率为0会导致算数溢出不允许进行计算!");
+                return;
+            }
             P = p;
             C=CalculateProbabilityIncrement(p);
+
+            is_initialized_ = true;
         }
 
+        /// <summary>
+        /// Resets and recalculates the probability increment value based on the input probability.
+        /// This method ensures the critical hit system is reinitialized with the provided probability.
+        /// </summary>
+        /// <param name="p">The new input probability value, which must be greater than 0. A value less than or equal to 0 will invalidate the system.</param>
         public void ResetCalculateProbabilityIncrement(double p)
         {
+            if (p<=0)
+            {
+                Debug.LogWarning("警告！暴击率为0会导致算数溢出不允许进行计算!");
+                is_initialized_ = false;
+                return;
+            }
             P = p;
             C = CalculateProbabilityIncrement(p);
             attack_count_ = 1;
@@ -78,12 +100,16 @@ namespace ExTools
         private int attack_count_ = 1;
 
         /// <summary>
-        /// Attempts to perform a critical hit based on the current probability and attack count within the system.
-        /// The critical chance increases with the number of consecutive attempts until a critical hit occurs, resetting the count.
+        /// Determines whether an attack results in a critical hit based on the current critical chance and attack count.
+        /// Updates the internal state of the critical system to adjust probabilities for later attempts.
         /// </summary>
-        /// <returns>True if a critical hit is successfully triggered; otherwise, false.</returns>
+        /// <returns>A boolean value indicating whether the attack is a critical hit (true) or not (false).</returns>
         public bool TryCritical()
         {
+            if (!is_initialized_)
+            {
+                return false;
+            }
             if (new Random().NextDouble()<=NextCritChance)
             {
                 attack_count_ = 1;
@@ -94,6 +120,11 @@ namespace ExTools
             return false;
         }
 
+        /// <summary>
+        /// Resets the internal critical hit counter to its initial state.
+        /// This method ensures that the critical hit calculation restarts
+        /// from a clean state without carrying over any previous attack attempts.
+        /// </summary>
         public void ResetCounter()
         {
             attack_count_ = 1;

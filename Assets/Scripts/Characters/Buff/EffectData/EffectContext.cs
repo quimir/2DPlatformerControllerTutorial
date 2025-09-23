@@ -1,4 +1,5 @@
 using Characters.Core;
+using UnityEngine;
 
 namespace Characters.Buff.EffectData
 {
@@ -7,23 +8,32 @@ namespace Characters.Buff.EffectData
         /// <summary>
         /// 默认类型
         /// </summary>
-        kNone,
+        [Tooltip("默认类型什么都不做")] kNone,
+
         /// <summary>
         /// 直接伤害类型
         /// </summary>
-        kDirectHit,
+        [Tooltip("直接伤害类型")] kDirectHit,
+
         /// <summary>
         /// 持续伤害类型
         /// </summary>
-        kDamageOverTime,
+        [Tooltip("持续伤害类型")] kDamageOverTime,
+
         /// <summary>
         /// 增益类型
         /// </summary>
-        kHealing,
+        [Tooltip("增益类型")] kHealing,
+
+        /// <summary>
+        /// 直接伤害无视无敌帧
+        /// </summary>
+        [Tooltip("直接伤害类型，这个类型可以无视无敌帧")] kBypassInvincible,
+
         /// <summary>
         /// 系统/其他类型（剧情杀或者剧情直接扣血）
         /// </summary>
-        kSystem
+        [Tooltip("系统类型/其他类型")] kSystem
     }
 
     /// <summary>
@@ -47,11 +57,13 @@ namespace Characters.Buff.EffectData
         /// Defines the type of source responsible for initiating an effect, such as direct hits, damage over time, healing, or system-generated effects.
         /// </summary>
         public EffectSourceType SourceType { get; protected set; }
-        protected EffectContext(CharacterCore source, CharacterCore target,EffectSourceType sourceType = EffectSourceType.kNone)
+
+        protected EffectContext(CharacterCore source, CharacterCore target,
+            EffectSourceType sourceType = EffectSourceType.kNone)
         {
             Source = source;
             Target = target;
-            SourceType=sourceType;
+            SourceType = sourceType;
         }
     }
 }

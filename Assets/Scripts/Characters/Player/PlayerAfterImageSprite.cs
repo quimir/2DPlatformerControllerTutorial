@@ -1,6 +1,7 @@
 using System;
 using ExTools;
 using ExTools.ObjectPool;
+using Manager;
 using UnityEngine;
 
 namespace Characters.Player

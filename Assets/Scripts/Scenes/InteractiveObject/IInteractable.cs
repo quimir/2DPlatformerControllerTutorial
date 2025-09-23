@@ -12,6 +12,11 @@ namespace Scenes.InteractiveObject
         /// </value>
         public bool IsInteractive { get; }
 
+        /// <summary>
+        /// Executes the action associated with the interactable object.
+        /// This action is triggered when an interaction occurs with an object implementing the <see cref="IInteractable"/> interface.
+        /// The behavior of this method should be defined by the specific class implementing the interface.
+        /// </summary>
         void TriggerAction();
     }
 }

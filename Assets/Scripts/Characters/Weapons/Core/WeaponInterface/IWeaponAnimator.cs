@@ -1,7 +1,11 @@
 using Characters.Weapons.Data;
 
-namespace Characters.Weapons.Core
+namespace Characters.Weapons.Core.WeaponInterface
 {
+    /// <summary>
+    /// Defines the interface for animating weapon behavior in the game.
+    /// Provides methods to configure animations and interact with animator components.
+    /// </summary>
     public interface IWeaponAnimator
     {
         /// <summary>

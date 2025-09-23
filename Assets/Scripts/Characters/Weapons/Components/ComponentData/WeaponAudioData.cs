@@ -23,12 +23,10 @@ namespace Characters.Weapons.Components.ComponentData
 
             if (BaseData.Any(w => w.EnableChargeAudio)) list.Add(typeof(WeaponChargeData));
 
-            if (BaseData.Any(w => w.EnableHitAudio)) list.Add(typeof(WeaponActionHitBoxData));
-
             return list;
         }
 
-        public override List<ValidationResult> Validate()
+        public override List<ValidationResult> OnValidate()
         {
             var results = new List<ValidationResult>();
 

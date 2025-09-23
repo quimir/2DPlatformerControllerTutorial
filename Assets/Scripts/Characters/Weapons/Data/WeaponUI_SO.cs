@@ -45,6 +45,11 @@ namespace Characters.Weapons.Data
         {
             OnAttackAttemptedOnCooldown?.Invoke();
         }
+
+        public void ResetWeaponCol()
+        {
+            OnWeaponCoolStart?.Invoke(0f);
+        }
         
         public void StartOpenAmmDisplay()
         {

@@ -32,6 +32,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 0}
   JumpSound:
     id_: e98405ce-587a-4985-8844-28a7899a9aef
     audioName: "\u89D2\u8272\u8DF3\u8DC3\u97F3\u6548"
@@ -46,6 +47,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 0}
   WallJumpVelocity: 23
   WallJumpTime: 0.2
   WallJumpAngle: {x: 1, y: 2}
@@ -67,6 +69,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 0}
   WallClimbVelocity: 3
   WallClimbSound:
     id_: 38c9269f-962e-42e2-b47b-9f834e835ce9
@@ -82,6 +85,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 0}
   WallLedgeClimbSound:
     id_: 4cdf2a80-a92b-4c9d-98f0-fcd83975d61c
     audioName: 
@@ -96,6 +100,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 0}
   StartOffset: {x: 0.45, y: 0.9}
   StopOffset: {x: 0.4, y: 0.75}
   DashCoolDown: 0.5
@@ -111,8 +116,8 @@ MonoBehaviour:
     audioName: "\u89D2\u8272\u51B2\u523A\u97F3\u6548"
     audioDescription: 
     clip: {fileID: 8300000, guid: 3ab8fe45db78f39449407ff1d09f6a25, type: 3}
-    type: 0
-    volume: 1
+    type: 1
+    volume: 0.5
     priority: 128
     playOnAwake: 0
     loop: 0
@@ -120,6 +125,7 @@ MonoBehaviour:
     is3D: 0
     spatialBlend: 0
     maxDistance: 500
+    outputGroup: {fileID: 8239832854011504308, guid: 1ae969cd7edb967488eb6a7fefbeb3bb, type: 2}
   CrouchMovementVelocity: 5
   CrouchColliderHeight: 0.8
   CrouchColliderOffset: {x: 0, y: 0}

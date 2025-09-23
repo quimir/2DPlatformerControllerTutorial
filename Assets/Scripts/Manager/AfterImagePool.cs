@@ -1,7 +1,8 @@
 using System.Collections.Generic;
+using ExTools;
 using UnityEngine;
 
-namespace ExTools
+namespace Manager
 {
     public class AfterImagePool : SingletonMonoBehaviour<AfterImagePool>
     {

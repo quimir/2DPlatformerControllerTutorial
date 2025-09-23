@@ -21,7 +21,6 @@ namespace Characters.Core.CoreComponent
         public float MaxHealth => _stats ? _stats.GetStatValue(StatType.MaxHealth) : 0;
 
         public event Action<EffectContext> OnTakeDamage;
-        public event Action OnDeath;
 
         [SerializeField] private GameObject FloatPointPrefab;
 
@@ -56,22 +55,25 @@ namespace Characters.Core.CoreComponent
                     if (CurrentHealth <= 0)
                     {
                         CurrentHealth = 0;
-                        OnDeath?.Invoke();
+                        OnDeath?.Invoke(context);
                         return;
                     }
                 }
 
-            // 正在进入无敌时间不处理任何伤害逻辑
-            if (is_invincible_ && context.SourceType == EffectSourceType.kDirectHit)
+            if (context.SourceType!=EffectSourceType.kBypassInvincible)
             {
-                Debug.Log("正在进行无敌时间结算");
-                return;
-            }
+                // 正在进入无敌时间不处理任何伤害逻辑
+                if (is_invincible_ && context.SourceType == EffectSourceType.kDirectHit)
+                {
+                    Debug.Log("正在进行无敌时间结算");
+                    return;
+                }
 
-            // 直接伤害并且在免疫伤害列表不允许伤害
-            if (_buffHandler.HasBuffWithTag("Invincible") && context.SourceType == EffectSourceType.kDirectHit)
-            {
-                return;
+                // 直接伤害并且在免疫伤害列表不允许伤害
+                if (_buffHandler.HasBuffWithTag("Invincible") && context.SourceType == EffectSourceType.kDirectHit)
+                {
+                    return;
+                }
             }
 
             // 通过类型判断来处理不同效果
@@ -111,17 +113,23 @@ namespace Characters.Core.CoreComponent
                 text_mesh_component.text = finalDamage.ToString(CultureInfo.InvariantCulture);
 
                 OnTakeDamage?.Invoke(context);
-
-                is_invincible_ = true;
-
+                
                 // 进行死亡结算机制
                 if (CurrentHealth <= 0)
                 {
                     CurrentHealth = 0;
                     is_invincible_ = true;
-                    OnDeath?.Invoke();
+                    OnDeath?.Invoke(context);
                     return;
                 }
+
+                if (context.SourceType==EffectSourceType.kBypassInvincible)
+                {
+                    return;
+                }
+
+                // 无敌帧和免疫逻辑
+                is_invincible_ = true;
 
                 Timer.Register(_stats.GetStatValue(StatType.InvincibleTime), () =>
                 {
@@ -139,5 +147,7 @@ namespace Characters.Core.CoreComponent
                 }
             }
         }
+
+        public event Action<EffectContext> OnDeath;
     }
 }

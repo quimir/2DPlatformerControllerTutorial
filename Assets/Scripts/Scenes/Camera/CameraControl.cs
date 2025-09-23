@@ -2,6 +2,7 @@ using System;
 using Cinemachine;
 using Scenes.Camera.Data;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Scenes.Camera
 {
@@ -10,7 +11,7 @@ namespace Scenes.Camera
         private CinemachineConfiner2D confiner_;
         public CinemachineImpulseSource impulse_source_;
         
-        public CameraShakeEvent CameraShakeEvent;
+        [FormerlySerializedAs("CameraShakeEvent")] public CameraShakeEvent_SO cameraShakeEventSo;
 
         private void Awake()
         {
@@ -28,7 +29,7 @@ namespace Scenes.Camera
         private void Start()
         {
             GetNewCameraBounds();
-            CameraShakeEvent.ShakeEvent.AddListener(OnCameraShakeEvent);
+            cameraShakeEventSo.ShakeEvent.AddListener(OnCameraShakeEvent);
         }
 
         private void GetNewCameraBounds()
@@ -45,7 +46,7 @@ namespace Scenes.Camera
 
         private void OnDisable()
         {
-            CameraShakeEvent.ShakeEvent.RemoveListener(OnCameraShakeEvent);
+            cameraShakeEventSo.ShakeEvent.RemoveListener(OnCameraShakeEvent);
         }
     }
 }

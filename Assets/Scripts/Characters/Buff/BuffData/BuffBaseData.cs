@@ -110,7 +110,7 @@ namespace Characters.Buff.BuffData
         [Tooltip("当Buff被移除时，Buff的层数如何更新")] public BuffRemoveStackUpdateEnum BuffRemoveStackUpdate;
 
         [Tooltip("创建的时候触发一次逻辑")] public BuffBaseModule OnCreate;
-        [Tooltip("被移除的是偶触发一次逻辑")] public BuffBaseModule OnRemove;
+        [Tooltip("被移除的时候触发一次逻辑")] public BuffBaseModule OnRemove;
         [Tooltip("根据TickTime的时间触发一次逻辑")] public BuffBaseModule OnTick;
 
         public BuffBaseModule OnHit;

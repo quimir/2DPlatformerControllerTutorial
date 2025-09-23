@@ -92,7 +92,7 @@ namespace Characters.Weapons.Components
             
             float cooldown = GetCooldownByCharge();
             
-            weapon_.SetWeaponCoolTime(cooldown);
+            weapon_.ApplyExistingCooldown(cooldown);
 
             // 3. 触发事件
             OnHoldFinish?.Invoke();
@@ -120,7 +120,7 @@ namespace Characters.Weapons.Components
                 // 保证移除的是同一个Buff而非其他作用于其他的Buff
                 buff_handler_.RemoveBuff(buff_info_id_);
         }
-
+        
         public float GetCooldownByCharge()
         {
             // 0–1 的蓄力比例

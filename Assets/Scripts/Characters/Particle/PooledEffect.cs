@@ -7,6 +7,8 @@ namespace Characters.Particle
     public class PooledEffect : MonoBehaviour
     {
         private GameObject origin_prefab_;
+        
+        public GameObject OriginPrefab => origin_prefab_;
 
         public void Setup(GameObject prefab)
         {
