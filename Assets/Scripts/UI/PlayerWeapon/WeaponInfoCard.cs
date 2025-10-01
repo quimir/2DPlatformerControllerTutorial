@@ -22,6 +22,11 @@ namespace UI.PlayerWeapon
         // 用于追踪当前正在使用的、从池中取出的对象
         private readonly List<GameObject> activeStatObjects_ = new();
 
+        /// <summary>
+        /// Populates the weapon information card with data from the provided weapon.
+        /// Displays the weapon icon, name, description, and relevant stats.
+        /// </summary>
+        /// <param name="data">The WeaponData_SO object containing detailed weapon information to populate the card.</param>
         public void Populate(WeaponData_SO data)
         {
             if (!data)
@@ -34,10 +39,10 @@ namespace UI.PlayerWeapon
             weaponIcon.sprite = data.GetWeaponIcon();
             weaponNameText.text = data.WeaponName;
             descriptionText.text = FormatDescription(data.Description, data.Highlights);
-
-            // --- 对象池核心逻辑 ---
+            
             foreach (var statObject in activeStatObjects_)
             {
+                // 返回池中
                 GameObjectInstanceManager.Instance.ReturnGameObjectInstance(statTextPrefab, statObject);
             }
             activeStatObjects_.Clear();
@@ -47,7 +52,6 @@ namespace UI.PlayerWeapon
             {
                 foreach (var stat in data.Stats)
                 {
-                    // 使用对象池的 Create 方法，并指定父对象
                     GameObject statInstance = GameObjectInstanceManager.Instance.CreateGameObjectInstance(
                         statTextPrefab, 
                         Vector2.zero, // 位置由 Layout Group 管理，给个默认值即可

@@ -3,6 +3,7 @@ using Characters.Particle;
 using Characters.Weapons.Data;
 using Manager;
 using UI;
+using UI.Data;
 using UI.PlayerWeapon;
 using UnityEngine;
 
@@ -16,6 +17,8 @@ namespace Scenes.InteractiveObject
         private BoxCollider2D box_collider_;
 
         [SerializeField] private SpriteRenderer sprite_render_;
+
+        public WeaponSwapUI_SO ui_so_;
 
         private void Awake()
         {
@@ -40,7 +43,7 @@ namespace Scenes.InteractiveObject
             if (!Application.isPlaying) return;
 #endif
             Initialize(weapon_data_so_);
-            WeaponSwapUIManager.Instance.OnSwapUIClosed += OnWeaponCancel;
+            ui_so_.OnCloseSwapUI.AddListener(OnWeaponCancel);
         }
 
         private void OnWeaponCancel()
@@ -105,15 +108,15 @@ namespace Scenes.InteractiveObject
         public void TriggerAction()
         {
             if (!IsInteractive) return;
-
-            WeaponSwapUIManager.Instance.OpenSwapUI(weapon_data_so_, gameObject);
+            
+            ui_so_.OnOpenSwapUI.Invoke(weapon_data_so_,gameObject);
 
             is_interactive_ = false;
         }
 
         private void OnDisable()
         {
-            WeaponSwapUIManager.Instance.OnSwapUIClosed -= OnWeaponCancel;
+            ui_so_.OnCloseSwapUI.RemoveListener(OnWeaponCancel);
         }
     }
 }

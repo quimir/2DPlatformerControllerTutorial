@@ -2454,7 +2454,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_39
+      name: Xbox_One_Button_West_Normal
       rect:
         serializedVersion: 2
         x: 48
@@ -2476,7 +2476,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_40
+      name: Xbox_One_Button_West_Down
       rect:
         serializedVersion: 2
         x: 64
@@ -2498,7 +2498,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_41
+      name: Xbox_One_Button_West_Down_Loading
       rect:
         serializedVersion: 2
         x: 80
@@ -2520,7 +2520,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_42
+      name: Xbox_One_Button_West_Up
       rect:
         serializedVersion: 2
         x: 96
@@ -2938,7 +2938,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_61
+      name: Xbox_One_Button_South_Normal
       rect:
         serializedVersion: 2
         x: 48
@@ -2960,7 +2960,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_62
+      name: Xbox_One_Button_South_Down
       rect:
         serializedVersion: 2
         x: 64
@@ -2982,7 +2982,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_63
+      name: Xbox_One_Button_South_Down_Loading
       rect:
         serializedVersion: 2
         x: 80
@@ -3004,7 +3004,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_64
+      name: Xbox_One_Button_South_Up
       rect:
         serializedVersion: 2
         x: 96
@@ -3532,7 +3532,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_88
+      name: Xbox_One_Button_North_Normal
       rect:
         serializedVersion: 2
         x: 48
@@ -3554,7 +3554,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_89
+      name: Xbox_One_Button_North_Down
       rect:
         serializedVersion: 2
         x: 64
@@ -3576,7 +3576,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_90
+      name: Xbox_One_Button_North_Down_Loading
       rect:
         serializedVersion: 2
         x: 80
@@ -3598,7 +3598,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_91
+      name: Xbox_One_Button_North_Up
       rect:
         serializedVersion: 2
         x: 96
@@ -4126,7 +4126,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_115
+      name: Xbox_One_Button_East_Normal
       rect:
         serializedVersion: 2
         x: 48
@@ -4148,7 +4148,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_116
+      name: Xbox_One_Button_East_Down
       rect:
         serializedVersion: 2
         x: 64
@@ -4170,7 +4170,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_117
+      name: Xbox_One_Button_East_Down_Loading
       rect:
         serializedVersion: 2
         x: 80
@@ -4192,10 +4192,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: gdb-xbox-2_118
+      name: Xbox_One_Button_East_Up
       rect:
         serializedVersion: 2
-        x: 96
+        x: 95
         y: 544
         width: 16
         height: 16
@@ -18131,6 +18131,22 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Xbox_One_Button_East_Down: 8466842134443760516
+      Xbox_One_Button_East_Down_Loading: -5190216611066644044
+      Xbox_One_Button_East_Normal: -6531410155118321807
+      Xbox_One_Button_East_Up: 2324525799202304566
+      Xbox_One_Button_North_Down: -3425880141724840259
+      Xbox_One_Button_North_Down_Loading: -245168712109727014
+      Xbox_One_Button_North_Normal: 2620109017135549687
+      Xbox_One_Button_North_Up: 4203316225013537382
+      Xbox_One_Button_South_Down: -6116142514264053753
+      Xbox_One_Button_South_Down_Loading: -5492021721104805491
+      Xbox_One_Button_South_Normal: 6823281333448023807
+      Xbox_One_Button_South_Up: 827674298081129374
+      Xbox_One_Button_West_Down: -2127122475620270424
+      Xbox_One_Button_West_Down_Loading: 6736301499343761611
+      Xbox_One_Button_West_Normal: 6749254008004129466
+      Xbox_One_Button_West_Up: 9109898363745289567
       gdb-xbox-2_0: 1846609925357766088
       gdb-xbox-2_1: 1600024424983213657
       gdb-xbox-2_10: -3140721530835233699
@@ -18150,10 +18166,6 @@ TextureImporter:
       gdb-xbox-2_112: 3430250787954003177
       gdb-xbox-2_113: 8652005359864747774
       gdb-xbox-2_114: -6824330503051276471
-      gdb-xbox-2_115: -6531410155118321807
-      gdb-xbox-2_116: 8466842134443760516
-      gdb-xbox-2_117: -5190216611066644044
-      gdb-xbox-2_118: 2324525799202304566
       gdb-xbox-2_119: 5289239328981803190
       gdb-xbox-2_12: -2471916136510065690
       gdb-xbox-2_120: -3182124392077364865
@@ -18454,7 +18466,6 @@ TextureImporter:
       gdb-xbox-2_387: -5867367554930220386
       gdb-xbox-2_388: -6933286915972532492
       gdb-xbox-2_389: -658490861509818825
-      gdb-xbox-2_39: 6749254008004129466
       gdb-xbox-2_390: -1442412139650477751
       gdb-xbox-2_391: 5423505196492522183
       gdb-xbox-2_392: -8508168397467254181
@@ -18466,7 +18477,6 @@ TextureImporter:
       gdb-xbox-2_398: -4578217376993400652
       gdb-xbox-2_399: 4274498724603844517
       gdb-xbox-2_4: -7897814468227917007
-      gdb-xbox-2_40: -2127122475620270424
       gdb-xbox-2_400: 8430045842938168988
       gdb-xbox-2_401: 2188377130919149706
       gdb-xbox-2_402: -131222713399410937
@@ -18477,7 +18487,6 @@ TextureImporter:
       gdb-xbox-2_407: 6393161945006626313
       gdb-xbox-2_408: 8297696651091221751
       gdb-xbox-2_409: -169795768152309738
-      gdb-xbox-2_41: 6736301499343761611
       gdb-xbox-2_410: 7251019131684615110
       gdb-xbox-2_411: 6981611699520310343
       gdb-xbox-2_412: 4773403162871452064
@@ -18488,7 +18497,6 @@ TextureImporter:
       gdb-xbox-2_417: -6266339993292038892
       gdb-xbox-2_418: -7795758547311513661
       gdb-xbox-2_419: 8651677679026949862
-      gdb-xbox-2_42: 9109898363745289567
       gdb-xbox-2_420: -7182882893893885206
       gdb-xbox-2_421: -678083861502239089
       gdb-xbox-2_422: 1319952877811519848
@@ -18699,7 +18707,6 @@ TextureImporter:
       gdb-xbox-2_607: 99178163
       gdb-xbox-2_608: 942775149
       gdb-xbox-2_609: -1605731759
-      gdb-xbox-2_61: 6823281333448023807
       gdb-xbox-2_610: -1845218485
       gdb-xbox-2_611: -2104089288
       gdb-xbox-2_612: -1421281996
@@ -18710,7 +18717,6 @@ TextureImporter:
       gdb-xbox-2_617: 2010163416
       gdb-xbox-2_618: -1585904590
       gdb-xbox-2_619: -1103085215
-      gdb-xbox-2_62: -6116142514264053753
       gdb-xbox-2_620: -1153895402
       gdb-xbox-2_621: -125535008
       gdb-xbox-2_622: 1098650746
@@ -18721,7 +18727,6 @@ TextureImporter:
       gdb-xbox-2_627: -1186511575
       gdb-xbox-2_628: -1326633604
       gdb-xbox-2_629: 1845462820
-      gdb-xbox-2_63: -5492021721104805491
       gdb-xbox-2_630: 1166147745
       gdb-xbox-2_631: 1048692359
       gdb-xbox-2_632: 1821053448
@@ -18732,7 +18737,6 @@ TextureImporter:
       gdb-xbox-2_637: -956380776
       gdb-xbox-2_638: 1194348226
       gdb-xbox-2_639: 818655623
-      gdb-xbox-2_64: 827674298081129374
       gdb-xbox-2_640: -2000965478
       gdb-xbox-2_641: 893583660
       gdb-xbox-2_642: 1170037607
@@ -18869,11 +18873,7 @@ TextureImporter:
       gdb-xbox-2_85: 6902504860355167702
       gdb-xbox-2_86: 6822334415758208606
       gdb-xbox-2_87: -2306839327043199515
-      gdb-xbox-2_88: 2620109017135549687
-      gdb-xbox-2_89: -3425880141724840259
       gdb-xbox-2_9: -5524669383105780031
-      gdb-xbox-2_90: -245168712109727014
-      gdb-xbox-2_91: 4203316225013537382
       gdb-xbox-2_92: 754867566197195937
       gdb-xbox-2_93: 5473976789171666664
       gdb-xbox-2_94: -5243522637279302632

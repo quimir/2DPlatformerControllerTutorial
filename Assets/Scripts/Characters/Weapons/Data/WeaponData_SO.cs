@@ -79,7 +79,7 @@ namespace Characters.Weapons.Data
         }
 
         /// <summary>
-        /// Adds a new weapon component data to the current list if it is not already present, based on its type.
+        /// Adds new weapon component data to the current list if it is not already present, based on its type.
         /// </summary>
         /// <param name="data">The weapon component data to be added.</param>
         public void AddData(WeaponComponentData data)
